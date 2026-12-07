@@ -274,7 +274,7 @@ def invoke_bazaar_card(
         return {"ok": False, "card_id": card_id, "error": "missing_bazaar_buyer_key"}
 
     body = json.dumps(
-        {"inputs": inputs, "max_price_micros": int(max_price_micros)},
+        {"input": inputs, "inputs": inputs, "max_price_micros": int(max_price_micros)},
         ensure_ascii=False,
     ).encode("utf-8")
     req = urllib.request.Request(

@@ -37,7 +37,8 @@
     "github_prs": [
       "https://github.com/TensorBlock/awesome-mcp-servers/pull/8489",
       "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/3566",
-      "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1225"
+      "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1225",
+      "https://github.com/punkpeye/awesome-mcp-servers/pull/22163"
     ]
   },
   "creem_live_checkouts": {
@@ -121,7 +122,7 @@
     "tmux_session": "ironhand_apex_daemon",
     "bind": "0.0.0.0:18906",
     "cash_mouth_upstream": "http://127.0.0.1:8899",
-    "cash_mouth_contracts_created": 14,
+    "cash_mouth_contracts_created": 17,
     "capsule_sha256": "5fc99fece2068cdfc5af9964769093ba83406935dc0981de950aaaa98ef31dd8",
     "tsa_provider": "digicert.com",
     "arb_ai_retained_pct": 76.0

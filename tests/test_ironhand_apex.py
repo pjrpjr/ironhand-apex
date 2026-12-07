@@ -8,8 +8,10 @@ from pathlib import Path
 import tempfile
 import threading
 import unittest
+from unittest import mock
 import urllib.request
 
+from ironhand_apex import common as ih_common
 from ironhand_apex.common import TG008_CSS, validate_public_url
 from ironhand_apex.human_compiler_pope import (
     A2HTaskLedger,
@@ -162,6 +164,43 @@ class IronHandApexTests(unittest.TestCase):
         for bad in ("http://127.0.0.1:8080/", "http://169.254.169.254/latest", "http://0177.0.0.1/"):
             with self.assertRaises(ValueError):
                 validate_public_url(bad, resolve_dns=False)
+
+    def test_invoke_bazaar_card_sends_dual_input_and_inputs(self) -> None:
+        captured: dict = {}
+
+        class _FakeResp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self, n: int = -1) -> bytes:
+                return b'{"ok": true, "run_id": "r_unit_dual", "output": {"verified": true}}'
+
+        class _FakeOpener:
+            def open(self, req, timeout=None):
+                captured["url"] = req.full_url
+                captured["headers"] = dict(req.header_items())
+                captured["body"] = json.loads(req.data.decode("utf-8"))
+                return _FakeResp()
+
+        payload = {"target_name": "Datadog", "pricing_url": "https://www.datadoghq.com/pricing/"}
+        with mock.patch.object(ih_common, "_load_runner_token", return_value=""), \
+             mock.patch.object(ih_common, "_load_bazaar_buyer_key", return_value="unit_test_buyer_placeholder"), \
+             mock.patch.object(urllib.request, "build_opener", return_value=_FakeOpener()):
+            res = ih_common.invoke_bazaar_card(
+                "ironhand_protocol_parasite_distiller_v1",
+                payload,
+                idem_key="idem-dual-test",
+                max_price_micros=250_000,
+            )
+
+        self.assertTrue(res["ok"])
+        self.assertTrue(captured["url"].endswith("/use/ironhand_protocol_parasite_distiller_v1"))
+        self.assertEqual(captured["body"]["input"], payload)
+        self.assertEqual(captured["body"]["inputs"], payload)
+        self.assertEqual(captured["body"]["max_price_micros"], 250_000)
 
     def test_http_and_mcp_server_end_to_end(self) -> None:
         with tempfile.TemporaryDirectory() as td:
