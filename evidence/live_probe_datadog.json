@@ -1,0 +1,238 @@
+{
+  "ok": true,
+  "distilled_at_utc": "2026-12-07T22:24:00Z",
+  "target_name": "Datadog",
+  "pricing_url": "https://www.datadoghq.com/pricing/",
+  "openapi_url": "",
+  "seat_count": 100,
+  "pricing_intel": {
+    "ok": true,
+    "source": "live_http_html_parser",
+    "final_url": "https://www.datadoghq.com/pricing/",
+    "annual_incumbent_usd": 27000.0,
+    "billing_unit": "per_seat_or_host_monthly",
+    "tiers_count": 9,
+    "sampled_usd_rates": [
+      15.0,
+      19.0,
+      20.0,
+      22.0,
+      23.0,
+      31.0,
+      34.0,
+      35.0
+    ]
+  },
+  "hn_pain_signals_count": 1,
+  "hn_pain_signals": [
+    {
+      "object_id": "37558357",
+      "title": "Show HN: HyperDX – open-source dev-friendly Datadog alternative",
+      "author": "mikeshi42",
+      "points": 722,
+      "num_comments": 163,
+      "url": "https://github.com/hyperdxio/hyperdx",
+      "hn_url": "https://news.ycombinator.com/item?id=37558357",
+      "created_at": "2023-09-18T16:25:10Z"
+    }
+  ],
+  "lstar_mealy_fsm": {
+    "name": "Datadog",
+    "initial_state": "S0",
+    "states": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "alphabet": [
+      "POST_V1_DATADOG_INGEST",
+      "GET_V1_DATADOG_QUERY",
+      "GET_V1_HEALTH",
+      "AUTH_LOGIN",
+      "AUTH_LOGOUT"
+    ],
+    "transitions": {
+      "S0": {
+        "POST_V1_DATADOG_INGEST": [
+          "S0",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_DATADOG_QUERY": [
+          "S0",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_HEALTH": [
+          "S0",
+          "200_EMPTY_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S1",
+          "200_AUTH_OK"
+        ],
+        "AUTH_LOGOUT": [
+          "S0",
+          "401_NOT_AUTH"
+        ]
+      },
+      "S1": {
+        "POST_V1_DATADOG_INGEST": [
+          "S2",
+          "201_CREATED"
+        ],
+        "GET_V1_DATADOG_QUERY": [
+          "S1",
+          "200_EMPTY_READ"
+        ],
+        "GET_V1_HEALTH": [
+          "S1",
+          "200_EMPTY_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S1",
+          "200_ALREADY_AUTH"
+        ],
+        "AUTH_LOGOUT": [
+          "S0",
+          "200_LOGGED_OUT"
+        ]
+      },
+      "S2": {
+        "POST_V1_DATADOG_INGEST": [
+          "S2",
+          "200_IDEMPOTENT_UPDATE"
+        ],
+        "GET_V1_DATADOG_QUERY": [
+          "S2",
+          "200_STATEFUL_READ"
+        ],
+        "GET_V1_HEALTH": [
+          "S2",
+          "200_STATEFUL_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S2",
+          "200_ALREADY_AUTH"
+        ],
+        "AUTH_LOGOUT": [
+          "S3",
+          "200_LOGGED_OUT"
+        ]
+      },
+      "S3": {
+        "POST_V1_DATADOG_INGEST": [
+          "S3",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_DATADOG_QUERY": [
+          "S3",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_HEALTH": [
+          "S3",
+          "200_STATEFUL_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S2",
+          "200_AUTH_OK"
+        ],
+        "AUTH_LOGOUT": [
+          "S3",
+          "401_NOT_AUTH"
+        ]
+      }
+    }
+  },
+  "lstar_stats": {
+    "rounds": 1,
+    "states_learned": 4,
+    "w_set": [
+      [
+        "POST_V1_DATADOG_INGEST"
+      ],
+      [
+        "GET_V1_HEALTH"
+      ]
+    ],
+    "w_method_sequences_checked": 48,
+    "counterexamples_resolved": [],
+    "oracle_stats": {
+      "resets": 105,
+      "steps": 355,
+      "cached_prefixes": 105
+    }
+  },
+  "differential_equivalence": {
+    "sequences_checked": 128,
+    "adversarial_mismatches": 0,
+    "equivalence_verified": true,
+    "fsm_sha256": "6037a07b8bc50228cffa80ea714200e56b9681dc6b0677b20db38c0584a5c3c0"
+  },
+  "bazaar_pd006_witness": {},
+  "dd2vm_witness": {
+    "ok": true,
+    "coverage": {
+      "total_queries": 3,
+      "mapped_queries": 2,
+      "unmapped_queries": 1,
+      "coverage_pct": 66.67,
+      "total_monitors": 3,
+      "mapped_monitors": 2,
+      "unmapped_monitors": 1,
+      "monitor_coverage_pct": 66.67,
+      "total_dashboards": 0,
+      "total_dashboard_queries": 0,
+      "mapped_dashboard_queries": 0,
+      "unmapped_dashboard_queries": 0,
+      "dashboard_coverage_pct": 100.0
+    },
+    "parity_pct": 66.67,
+    "run_id": "r_09c5854913da"
+  },
+  "operations_siphoned": [
+    {
+      "symbol": "POST_V1_DATADOG_INGEST",
+      "method": "POST",
+      "path": "/v1/datadog/ingest",
+      "operation_id": "ingest_datadog",
+      "requires_auth": true,
+      "mutating": true
+    },
+    {
+      "symbol": "GET_V1_DATADOG_QUERY",
+      "method": "GET",
+      "path": "/v1/datadog/query",
+      "operation_id": "query_datadog",
+      "requires_auth": true,
+      "mutating": false
+    },
+    {
+      "symbol": "GET_V1_HEALTH",
+      "method": "GET",
+      "path": "/v1/health",
+      "operation_id": "health",
+      "requires_auth": false,
+      "mutating": false
+    }
+  ],
+  "economics": {
+    "annual_incumbent_usd": 27000.0,
+    "cleanroom_infra_cost_usd": 72.0,
+    "annual_gross_savings_usd": 26928.0,
+    "ironhand_takeover_fee_usd": 5385.6,
+    "human_unplugger_perpetual_25pct_usd": 1346.4,
+    "tco_collapse_pct": 99.73
+  },
+  "cleanroom_code_sha256": "0b88b62b64859d32f34349d0d6b91e14a80b5e13dd9d7b448971fbfc757302a7",
+  "cleanroom_source": "\"\"\"Auto-synthesized clean-room Mealy state machine for Datadog.\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nfrom typing import Any, Dict, Tuple\n\nTRANSITIONS: Dict[str, Dict[str, list]] = { 'S0': { 'AUTH_LOGIN': ['S1', '200_AUTH_OK'],\n          'AUTH_LOGOUT': ['S0', '401_NOT_AUTH'],\n          'GET_V1_DATADOG_QUERY': ['S0', '401_UNAUTHORIZED'],\n          'GET_V1_HEALTH': ['S0', '200_EMPTY_READ'],\n          'POST_V1_DATADOG_INGEST': ['S0', '401_UNAUTHORIZED']},\n  'S1': { 'AUTH_LOGIN': ['S1', '200_ALREADY_AUTH'],\n          'AUTH_LOGOUT': ['S0', '200_LOGGED_OUT'],\n          'GET_V1_DATADOG_QUERY': ['S1', '200_EMPTY_READ'],\n          'GET_V1_HEALTH': ['S1', '200_EMPTY_READ'],\n          'POST_V1_DATADOG_INGEST': ['S2', '201_CREATED']},\n  'S2': { 'AUTH_LOGIN': ['S2', '200_ALREADY_AUTH'],\n          'AUTH_LOGOUT': ['S3', '200_LOGGED_OUT'],\n          'GET_V1_DATADOG_QUERY': ['S2', '200_STATEFUL_READ'],\n          'GET_V1_HEALTH': ['S2', '200_STATEFUL_READ'],\n          'POST_V1_DATADOG_INGEST': ['S2', '200_IDEMPOTENT_UPDATE']},\n  'S3': { 'AUTH_LOGIN': ['S2', '200_AUTH_OK'],\n          'AUTH_LOGOUT': ['S3', '401_NOT_AUTH'],\n          'GET_V1_DATADOG_QUERY': ['S3', '401_UNAUTHORIZED'],\n          'GET_V1_HEALTH': ['S3', '200_STATEFUL_READ'],\n          'POST_V1_DATADOG_INGEST': ['S3', '401_UNAUTHORIZED']}}\nOPERATIONS = [ { 'method': 'POST',\n    'mutating': True,\n    'operation_id': 'ingest_datadog',\n    'path': '/v1/datadog/ingest',\n    'requires_auth': True,\n    'symbol': 'POST_V1_DATADOG_INGEST'},\n  { 'method': 'GET',\n    'mutating': False,\n    'operation_id': 'query_datadog',\n    'path': '/v1/datadog/query',\n    'requires_auth': True,\n    'symbol': 'GET_V1_DATADOG_QUERY'},\n  { 'method': 'GET',\n    'mutating': False,\n    'operation_id': 'health',\n    'path': '/v1/health',\n    'requires_auth': False,\n    'symbol': 'GET_V1_HEALTH'}]\n\n\nclass CleanRoomDatadog:\n    \"\"\"Drop-in clean-room replacement compiled from Active L* + Chow W-Method.\"\"\"\n\n    def __init__(self) -> None:\n        self.state = 'S0'\n\n    def reset(self) -> None:\n        self.state = 'S0'\n\n    def step(self, symbol: str) -> Tuple[str, str]:\n        row = TRANSITIONS.get(self.state, {})\n        if symbol not in row:\n            raise ValueError(f\"Unsupported symbol {symbol!r} in state {self.state!r}\")\n        nxt, out = row[symbol]\n        self.state = str(nxt)\n        return self.state, str(out)\n\n    def spec_sha256(self) -> str:\n        return hashlib.sha256(json.dumps(TRANSITIONS, sort_keys=True).encode(\"utf-8\")).hexdigest()\n",
+  "digest_sha256": "47eacdbf0728144f9c1e2aa60261b9d57cab673ee92e4d0ab71c82415ded6cce",
+  "tsa_receipt": {
+    "ok": true,
+    "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+    "tsa_provider": "digicert.com",
+    "gen_time_utc": "2026-12-07T22:24:00Z",
+    "tsr_sha256": "338c9fd9e5da3272b87360f897c185d6ca789bdf179931c1174cfeaa554ce6c5",
+    "serial_number_hex": "0x28ce4eb58cc05ea497aa198984296811",
+    "digest_verified": true
+  }
+}

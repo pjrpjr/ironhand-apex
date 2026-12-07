@@ -1,0 +1,10 @@
+# IronHand Apex
+> Clean-room SaaS protocol distillation (Active Mealy L* + Chow W-Method), Symbolic Z3 predator allocation, Proof-of-Physical-Execution (PoPE) human actuator orchestration, and partitioned physical-gate arbitrage DAG.
+
+- Repository: https://github.com/pjrpjr/ironhand-apex
+- Web Portal: https://pjrpjr.github.io/ironhand-apex/
+- Live Service: https://ironhand-apex.onrender.com
+- Streamable HTTP MCP: https://ironhand-apex.onrender.com/mcp
+- Health Probe: https://ironhand-apex.onrender.com/health
+- OpenAPI / Hook Drop-In: POST /pre, POST /post, POST /access, POST /submit, POST /approve
+- License: MIT

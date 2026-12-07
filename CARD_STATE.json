@@ -1,0 +1,19 @@
+{
+  "schema": "sovereign-card-state/1.0",
+  "card_id": "iron-hand-protocol-human-takeover",
+  "title": "IronHand Apex (Distill-AnyProtocol x Orchestrate-AnyHuman)",
+  "scale": "civilization",
+  "layer": "L2_sovereign_organism",
+  "tier": "curated",
+  "lifecycle_state": "FORGING",
+  "github_repo": "https://github.com/pjrpjr/ironhand-apex",
+  "github_pages": "https://pjrpjr.github.io/ironhand-apex/",
+  "public_https_target": "https://ironhand-apex.onrender.com",
+  "racknerd_daemon_port": 18906,
+  "cash_mouth_upstream": "http://127.0.0.1:8899",
+  "bazaar_organs": [
+    "ironhand_protocol_parasite_distiller_v1",
+    "orchestrate_anyhuman_pope_compiler_v1"
+  ],
+  "taste_lineage": ["TG-008", "TG-016", "TG-017", "TG-030", "TG-032", "TG-033", "TG-034"]
+}

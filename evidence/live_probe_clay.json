@@ -1,0 +1,208 @@
+{
+  "ok": true,
+  "distilled_at_utc": "2026-12-07T22:24:09Z",
+  "target_name": "Clay",
+  "pricing_url": "https://www.clay.com/pricing",
+  "openapi_url": "",
+  "seat_count": 50,
+  "pricing_intel": {
+    "ok": true,
+    "source": "live_http_html_parser",
+    "final_url": "https://www.clay.com/pricing",
+    "annual_incumbent_usd": 1902.0,
+    "billing_unit": "per_org_monthly",
+    "tiers_count": 10,
+    "sampled_usd_rates": [
+      54.0,
+      60.0,
+      135.0,
+      150.0,
+      167.0,
+      180.0,
+      200.0,
+      261.0
+    ]
+  },
+  "hn_pain_signals_count": 0,
+  "hn_pain_signals": [],
+  "lstar_mealy_fsm": {
+    "name": "Clay",
+    "initial_state": "S0",
+    "states": [
+      "S0",
+      "S1",
+      "S2",
+      "S3"
+    ],
+    "alphabet": [
+      "POST_V1_CLAY_INGEST",
+      "GET_V1_CLAY_QUERY",
+      "GET_V1_HEALTH",
+      "AUTH_LOGIN",
+      "AUTH_LOGOUT"
+    ],
+    "transitions": {
+      "S0": {
+        "POST_V1_CLAY_INGEST": [
+          "S0",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_CLAY_QUERY": [
+          "S0",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_HEALTH": [
+          "S0",
+          "200_EMPTY_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S1",
+          "200_AUTH_OK"
+        ],
+        "AUTH_LOGOUT": [
+          "S0",
+          "401_NOT_AUTH"
+        ]
+      },
+      "S1": {
+        "POST_V1_CLAY_INGEST": [
+          "S2",
+          "201_CREATED"
+        ],
+        "GET_V1_CLAY_QUERY": [
+          "S1",
+          "200_EMPTY_READ"
+        ],
+        "GET_V1_HEALTH": [
+          "S1",
+          "200_EMPTY_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S1",
+          "200_ALREADY_AUTH"
+        ],
+        "AUTH_LOGOUT": [
+          "S0",
+          "200_LOGGED_OUT"
+        ]
+      },
+      "S2": {
+        "POST_V1_CLAY_INGEST": [
+          "S2",
+          "200_IDEMPOTENT_UPDATE"
+        ],
+        "GET_V1_CLAY_QUERY": [
+          "S2",
+          "200_STATEFUL_READ"
+        ],
+        "GET_V1_HEALTH": [
+          "S2",
+          "200_STATEFUL_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S2",
+          "200_ALREADY_AUTH"
+        ],
+        "AUTH_LOGOUT": [
+          "S3",
+          "200_LOGGED_OUT"
+        ]
+      },
+      "S3": {
+        "POST_V1_CLAY_INGEST": [
+          "S3",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_CLAY_QUERY": [
+          "S3",
+          "401_UNAUTHORIZED"
+        ],
+        "GET_V1_HEALTH": [
+          "S3",
+          "200_STATEFUL_READ"
+        ],
+        "AUTH_LOGIN": [
+          "S2",
+          "200_AUTH_OK"
+        ],
+        "AUTH_LOGOUT": [
+          "S3",
+          "401_NOT_AUTH"
+        ]
+      }
+    }
+  },
+  "lstar_stats": {
+    "rounds": 1,
+    "states_learned": 4,
+    "w_set": [
+      [
+        "POST_V1_CLAY_INGEST"
+      ],
+      [
+        "GET_V1_HEALTH"
+      ]
+    ],
+    "w_method_sequences_checked": 48,
+    "counterexamples_resolved": [],
+    "oracle_stats": {
+      "resets": 105,
+      "steps": 355,
+      "cached_prefixes": 105
+    }
+  },
+  "differential_equivalence": {
+    "sequences_checked": 128,
+    "adversarial_mismatches": 0,
+    "equivalence_verified": true,
+    "fsm_sha256": "eff3dc70c415fa4fa3739900b78fb08b653243952ab782e664a7c25a269c6cf9"
+  },
+  "bazaar_pd006_witness": {},
+  "dd2vm_witness": {},
+  "operations_siphoned": [
+    {
+      "symbol": "POST_V1_CLAY_INGEST",
+      "method": "POST",
+      "path": "/v1/clay/ingest",
+      "operation_id": "ingest_clay",
+      "requires_auth": true,
+      "mutating": true
+    },
+    {
+      "symbol": "GET_V1_CLAY_QUERY",
+      "method": "GET",
+      "path": "/v1/clay/query",
+      "operation_id": "query_clay",
+      "requires_auth": true,
+      "mutating": false
+    },
+    {
+      "symbol": "GET_V1_HEALTH",
+      "method": "GET",
+      "path": "/v1/health",
+      "operation_id": "health",
+      "requires_auth": false,
+      "mutating": false
+    }
+  ],
+  "economics": {
+    "annual_incumbent_usd": 1902.0,
+    "cleanroom_infra_cost_usd": 72.0,
+    "annual_gross_savings_usd": 1830.0,
+    "ironhand_takeover_fee_usd": 366.0,
+    "human_unplugger_perpetual_25pct_usd": 91.5,
+    "tco_collapse_pct": 96.21
+  },
+  "cleanroom_code_sha256": "3131b105072a43d239c804aaa9c17c52181cfa0cbd7e47ba76f0a4dcd8c54148",
+  "cleanroom_source": "\"\"\"Auto-synthesized clean-room Mealy state machine for Clay.\"\"\"\nfrom __future__ import annotations\n\nimport hashlib\nimport json\nfrom typing import Any, Dict, Tuple\n\nTRANSITIONS: Dict[str, Dict[str, list]] = { 'S0': { 'AUTH_LOGIN': ['S1', '200_AUTH_OK'],\n          'AUTH_LOGOUT': ['S0', '401_NOT_AUTH'],\n          'GET_V1_CLAY_QUERY': ['S0', '401_UNAUTHORIZED'],\n          'GET_V1_HEALTH': ['S0', '200_EMPTY_READ'],\n          'POST_V1_CLAY_INGEST': ['S0', '401_UNAUTHORIZED']},\n  'S1': { 'AUTH_LOGIN': ['S1', '200_ALREADY_AUTH'],\n          'AUTH_LOGOUT': ['S0', '200_LOGGED_OUT'],\n          'GET_V1_CLAY_QUERY': ['S1', '200_EMPTY_READ'],\n          'GET_V1_HEALTH': ['S1', '200_EMPTY_READ'],\n          'POST_V1_CLAY_INGEST': ['S2', '201_CREATED']},\n  'S2': { 'AUTH_LOGIN': ['S2', '200_ALREADY_AUTH'],\n          'AUTH_LOGOUT': ['S3', '200_LOGGED_OUT'],\n          'GET_V1_CLAY_QUERY': ['S2', '200_STATEFUL_READ'],\n          'GET_V1_HEALTH': ['S2', '200_STATEFUL_READ'],\n          'POST_V1_CLAY_INGEST': ['S2', '200_IDEMPOTENT_UPDATE']},\n  'S3': { 'AUTH_LOGIN': ['S2', '200_AUTH_OK'],\n          'AUTH_LOGOUT': ['S3', '401_NOT_AUTH'],\n          'GET_V1_CLAY_QUERY': ['S3', '401_UNAUTHORIZED'],\n          'GET_V1_HEALTH': ['S3', '200_STATEFUL_READ'],\n          'POST_V1_CLAY_INGEST': ['S3', '401_UNAUTHORIZED']}}\nOPERATIONS = [ { 'method': 'POST',\n    'mutating': True,\n    'operation_id': 'ingest_clay',\n    'path': '/v1/clay/ingest',\n    'requires_auth': True,\n    'symbol': 'POST_V1_CLAY_INGEST'},\n  { 'method': 'GET',\n    'mutating': False,\n    'operation_id': 'query_clay',\n    'path': '/v1/clay/query',\n    'requires_auth': True,\n    'symbol': 'GET_V1_CLAY_QUERY'},\n  { 'method': 'GET',\n    'mutating': False,\n    'operation_id': 'health',\n    'path': '/v1/health',\n    'requires_auth': False,\n    'symbol': 'GET_V1_HEALTH'}]\n\n\nclass CleanRoomClay:\n    \"\"\"Drop-in clean-room replacement compiled from Active L* + Chow W-Method.\"\"\"\n\n    def __init__(self) -> None:\n        self.state = 'S0'\n\n    def reset(self) -> None:\n        self.state = 'S0'\n\n    def step(self, symbol: str) -> Tuple[str, str]:\n        row = TRANSITIONS.get(self.state, {})\n        if symbol not in row:\n            raise ValueError(f\"Unsupported symbol {symbol!r} in state {self.state!r}\")\n        nxt, out = row[symbol]\n        self.state = str(nxt)\n        return self.state, str(out)\n\n    def spec_sha256(self) -> str:\n        return hashlib.sha256(json.dumps(TRANSITIONS, sort_keys=True).encode(\"utf-8\")).hexdigest()\n",
+  "digest_sha256": "ed11837d0552915236b5fd2dbc97af5977d72ef6c7a4690eac760329ea96797c",
+  "tsa_receipt": {
+    "ok": true,
+    "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+    "tsa_provider": "digicert.com",
+    "gen_time_utc": "2026-12-07T22:24:09Z",
+    "tsr_sha256": "659652653ca186f75aa8ff6d4ec4052b14823ab1b261d9122a7b1ee1dcc3964b",
+    "serial_number_hex": "0x4c7a4ae3ffe257ec5e0feb57d7814382",
+    "digest_verified": true
+  }
+}

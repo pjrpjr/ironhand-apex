@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: ironhand-apex
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python3 -m ironhand_apex.ironhand_daemon --host 0.0.0.0 --interval-sec 1800
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: IRONHAND_PUBLIC_URL
+        value: https://ironhand-apex.onrender.com

@@ -1,0 +1,85 @@
+{
+  "schema_version": "ambition-contract/2.0",
+  "card_id": "iron-hand-protocol-human-takeover",
+  "frozen_from_grill_utc": "2026-12-08T06:10:00Z",
+  "founder_approved_quote": "(Recommended) 【百倍暴利·四维合体核弹】把以下 3 条血腥印钞管线合进同一台「铁手夺舍×分赃屠宰机」：专杀 $20k–$500k/年 企服巨鲸（发动人类猎手拿永久25%分红上门帮客户拔线迁出）+ 25%–40% 纯成功费黑盒代追讨/砍价截胡 + AI+人物理壁垒套利（PoPE防吞货锁死，AI独吞70%+差价）！",
+  "founder_quote_sha256": "9008300be3eb9bfa1abedcbea781290ad785c40a4fd2aaf80b661ea113ebda39",
+  "grill_transcript_path": "/Users/a1-6/.gemini/antigravity/brain/6c4dc7f6-d3aa-4cd3-a379-7a2de85ce7b6/.system_generated/logs/transcript.jsonl",
+  "pillars": [
+    {
+      "pillar_id": "P1_WHALE_UNPLUGGER_PARASITE",
+      "promised_morphology": "Live protocol parasite & cleanroom takeover targeting $20k-$500k/yr enterprise SaaS whales (Datadog, Clay Enterprise, ZoomInfo, Arcade) via Active Mealy L* + Chow W-Method distillation, live pricing-cliff extraction, 1:1 drop-in cleanroom proxy/server synthesis, and 2,500-bps perpetual human unplugger bounty contracts.",
+      "required_artifact_globs": [
+        "ironhand_apex/whale_protocol_parasite.py"
+      ],
+      "required_symbols_or_patterns": [
+        "distill_live_target",
+        "synthesize_cleanroom_takeover",
+        "create_unplugger_bounty_contract"
+      ],
+      "live_prey_source": "Live SaaS pricing/OpenAPI endpoints (datadoghq.com, clay.com, api.arcade.dev) + HN Algolia bill-pain feed + Bazaar saas_pricing_cliff_extractor_quark / sovereign_dd2vm_live_compiler / openapi_graphql_mealy_testbench_quark",
+      "metamorphic_proof": "",
+      "exhausted_zero_license_bypasses": [],
+      "status": "UNBUILT",
+      "gate_id": "",
+      "evidence_ref": ""
+    },
+    {
+      "pillar_id": "P2_CONTINGENCY_RECOVERY_ALLOCATOR",
+      "promised_morphology": "Zero-upfront 25%-40% pure contingency interceptor ($50k-$2M/deal) combining live USASpending federal awards, Section 232 duty drawback, SaaS renewal cliffs, patent/505(b)(2) breakouts, RFC-3161 TSA sealing, and a real symbolic Z3 Optimize allocator solving multi-pipeline IC/IR & capital constraints.",
+      "required_artifact_globs": [
+        "ironhand_apex/contingency_hunter.py",
+        "ironhand_apex/z3_predator_allocator.py"
+      ],
+      "required_symbols_or_patterns": [
+        "z3\\.Real|z3\\.Int|z3\\.Optimize",
+        "scan_live_contingency_prey",
+        "build_sealed_contingency_dossier"
+      ],
+      "live_prey_source": "Live api.usaspending.gov awards API + hn.algolia.com outage/pricing-pain feed + Bazaar smeltgate_232_usitc_oracle_live / verifiable_savings_x402_invoice_molecule / multi_tsa_rfc3161_failover_molecule",
+      "metamorphic_proof": "",
+      "exhausted_zero_license_bypasses": [],
+      "status": "UNBUILT",
+      "gate_id": "",
+      "evidence_ref": ""
+    },
+    {
+      "pillar_id": "P3_HUMAN_COMPILER_POPE_VCG",
+      "promised_morphology": "0-base-salary Orchestrate-AnyHuman civilization compiler converting global humans/closers/unpluggers/arbitrage nodes into PoPE-verified outcome contracts (WGS84 geofence, anti-teleportation kinematics, GS1 check-digit, Decimal receipt triangulation, homoglyph guard, Reverse-VCG auction, partitioned >=70% spread physical-gate arbitrage) with real external AgentMail/webhook dispatch and Exact-Fraction cash-mouth waterfall escrow settlement.",
+      "required_artifact_globs": [
+        "ironhand_apex/human_compiler_pope.py",
+        "ironhand_apex/physical_arb_splitter.py"
+      ],
+      "required_symbols_or_patterns": [
+        "verify_pope_physical_proof",
+        "dispatch_human_challenge_external",
+        "compile_partitioned_arb_dag"
+      ],
+      "live_prey_source": "Live Bazaar agentmail_mailbox_io / vcg_outcome_escrow_clearing_live / notary_codex_merkle_verifier_live / bazaar_people_verified_outreach_v2 + live cash-mouth escrow gateway",
+      "metamorphic_proof": "",
+      "exhausted_zero_license_bypasses": [],
+      "status": "UNBUILT",
+      "gate_id": "",
+      "evidence_ref": ""
+    },
+    {
+      "pillar_id": "P4_PUBLIC_LIVE_ENGINE_AND_BAZAAR_COMPOUNDING",
+      "promised_morphology": "Non-loopback 0.0.0.0 live HTTP + Streamable HTTP /mcp + interactive takeover portal deployed on public HTTPS + 24x7 US RackNerd hunting daemon + 2 paid curated Causal Bazaar organs on bazaar.fastmesh.dev (via causal-bazaar-cards PR) + public MIT GitHub repo pjrpjr/ironhand-apex + Official MCP Registry + cash-mouth Creem/x402 integration.",
+      "required_artifact_globs": [
+        "ironhand_apex/ironhand_server.py",
+        "ironhand_apex/ironhand_daemon.py"
+      ],
+      "required_symbols_or_patterns": [
+        "0\\.0\\.0\\.0",
+        "ThreadingHTTPServer",
+        "run_hunt_cycle"
+      ],
+      "live_prey_source": "Public HTTPS endpoint + live bazaar.fastmesh.dev x402 paid receipts + live GitHub/Official MCP Registry + live cash-mouth Creem checkouts",
+      "metamorphic_proof": "",
+      "exhausted_zero_license_bypasses": [],
+      "status": "UNBUILT",
+      "gate_id": "",
+      "evidence_ref": ""
+    }
+  ]
+}
