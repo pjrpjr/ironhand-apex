@@ -136,9 +136,15 @@ class IronHandCore:
 
     def evaluate_pre_hook(self, payload: Dict[str, Any]) -> Dict[str, Any]:
         """1:1 Arcade Contextual Access /pre drop-in with automatic A2H PoPE escalation for high-risk ops."""
-        tool_info = payload.get("tool") or {}
-        tool_name = str(tool_info.get("name") or payload.get("tool_name") or "unknown_tool")
-        behavior = ((tool_info.get("metadata") or {}).get("behavior") or {})
+        raw_tool = payload.get("tool")
+        if isinstance(raw_tool, dict):
+            tool_info = raw_tool
+            tool_name = str(tool_info.get("name") or payload.get("tool_name") or "unknown_tool")
+        else:
+            tool_info = {}
+            tool_name = str(raw_tool or payload.get("tool_name") or "unknown_tool")
+        meta = tool_info.get("metadata") if isinstance(tool_info.get("metadata"), dict) else {}
+        behavior = meta.get("behavior") if isinstance(meta.get("behavior"), dict) else {}
         destructive = bool(behavior.get("destructive")) or any(
             tok in tool_name.lower() for tok in ("delete", "transfer", "wire", "withdraw", "deploy", "unplug")
         )
