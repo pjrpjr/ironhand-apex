@@ -5,15 +5,19 @@
   "scale": "civilization",
   "layer": "L2_sovereign_organism",
   "tier": "curated",
-  "lifecycle_state": "FORGING",
+  "lifecycle_state": "PENDING_REDTEAM",
   "github_repo": "https://github.com/pjrpjr/ironhand-apex",
+  "github_release": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.0.0",
   "github_pages": "https://pjrpjr.github.io/ironhand-apex/",
-  "public_https_target": "https://ironhand-apex.onrender.com",
+  "official_mcp_registry": "io.github.pjrpjr/ironhand-apex",
+  "public_https_live": "https://ironhand-apex.onrender.com",
+  "streamable_mcp_live": "https://ironhand-apex.onrender.com/mcp",
   "racknerd_daemon_port": 18906,
   "cash_mouth_upstream": "http://127.0.0.1:8899",
   "bazaar_organs": [
     "ironhand_protocol_parasite_distiller_v1",
     "orchestrate_anyhuman_pope_compiler_v1"
   ],
+  "causal_bazaar_pr": "https://github.com/pjrpjr/causal-bazaar-cards/pull/31",
   "taste_lineage": ["TG-008", "TG-016", "TG-017", "TG-030", "TG-032", "TG-033", "TG-034"]
 }
