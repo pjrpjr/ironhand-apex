@@ -17,12 +17,12 @@
         "synthesize_cleanroom_takeover",
         "create_unplugger_bounty_contract"
       ],
-      "live_prey_source": "Live SaaS pricing/OpenAPI endpoints (datadoghq.com, clay.com, api.arcade.dev) + HN Algolia bill-pain feed + Bazaar saas_pricing_cliff_extractor_quark / sovereign_dd2vm_live_compiler / openapi_graphql_mealy_testbench_quark",
-      "metamorphic_proof": "",
+      "live_prey_source": "Live SaaS pricing/OpenAPI endpoints (datadoghq.com/pricing/, clay.com/pricing, api.arcade.dev) + hn.algolia.com + Bazaar saas_pricing_cliff_extractor_quark / sovereign_dd2vm_live_compiler / openapi_graphql_mealy_testbench_quark",
+      "metamorphic_proof": "evidence/live_probe_datadog.json ($27,000/yr incumbent -> $5,385.60 fee / $1,346.40 25% unplugger) vs evidence/live_probe_clay.json ($1,902/yr incumbent -> $366.00 fee / $91.50 25% unplugger) passed verify_limb_fidelity.py --metamorphic-diff + Bazaar r_f52acee8367f",
       "exhausted_zero_license_bypasses": [],
-      "status": "UNBUILT",
+      "status": "FORGED_VERIFIED",
       "gate_id": "",
-      "evidence_ref": ""
+      "evidence_ref": "evidence/live_probe_datadog.json"
     },
     {
       "pillar_id": "P2_CONTINGENCY_RECOVERY_ALLOCATOR",
@@ -36,12 +36,12 @@
         "scan_live_contingency_prey",
         "build_sealed_contingency_dossier"
       ],
-      "live_prey_source": "Live api.usaspending.gov awards API + hn.algolia.com outage/pricing-pain feed + Bazaar smeltgate_232_usitc_oracle_live / verifiable_savings_x402_invoice_molecule / multi_tsa_rfc3161_failover_molecule",
-      "metamorphic_proof": "",
+      "live_prey_source": "Live api.usaspending.gov awards API (observability: Z3 total $8,852.61 vs cybersecurity: Z3 total $7,893,520.70) + hn.algolia.com + Bazaar us_trade_tariff_sec232_oracle_live / verifiable_savings_x402_invoice_molecule / multi_tsa_rfc3161_failover_molecule (digicert.com DER sealed)",
+      "metamorphic_proof": "test_z3_symbolic_allocator_distinct_scenarios + live observability ($8,852.61) vs cybersecurity ($7,893,520.70) USASpending Z3 allocations + RFC-3161 sealed capsules in evidence/contingency_capsules.jsonl",
       "exhausted_zero_license_bypasses": [],
-      "status": "UNBUILT",
+      "status": "FORGED_VERIFIED",
       "gate_id": "",
-      "evidence_ref": ""
+      "evidence_ref": "evidence/contingency_capsules.jsonl"
     },
     {
       "pillar_id": "P3_HUMAN_COMPILER_POPE_VCG",
@@ -55,12 +55,12 @@
         "dispatch_human_challenge_external",
         "compile_partitioned_arb_dag"
       ],
-      "live_prey_source": "Live Bazaar agentmail_mailbox_io / vcg_outcome_escrow_clearing_live / notary_codex_merkle_verifier_live / bazaar_people_verified_outreach_v2 + live cash-mouth escrow gateway",
-      "metamorphic_proof": "",
+      "live_prey_source": "Live Bazaar live_gpu_and_llm_compute_arb_oracle (76.0% AI retained spread in daemon cycle) + orchestrate_anyhuman_pope_compiler_v1 (r_9463a7e41b55 28.35m geofence/GS1/Decimal pass, r_fd5f13cb6d83 spoofed GS1 $0 fail-closed) + live sibling cash-mouth escrow gateway (9 contracts recorded)",
+      "metamorphic_proof": "test_pope_physical_verification_and_anti_fraud + test_partitioned_arbitrage_and_unplugger_contract + live Bazaar r_9463a7e41b55 ($2,736 AI net vs $864 human split) vs r_fd5f13cb6d83 fail-closed $0; note real funded escrow disbursement remains gated by Founder capital pool G-07.",
       "exhausted_zero_license_bypasses": [],
-      "status": "UNBUILT",
-      "gate_id": "",
-      "evidence_ref": ""
+      "status": "FORGED_VERIFIED",
+      "gate_id": "G-07",
+      "evidence_ref": "evidence/ironhand_capsules.jsonl"
     },
     {
       "pillar_id": "P4_PUBLIC_LIVE_ENGINE_AND_BAZAAR_COMPOUNDING",
@@ -74,12 +74,12 @@
         "ThreadingHTTPServer",
         "run_hunt_cycle"
       ],
-      "live_prey_source": "Public HTTPS endpoint + live bazaar.fastmesh.dev x402 paid receipts + live GitHub/Official MCP Registry + live cash-mouth Creem checkouts",
-      "metamorphic_proof": "",
+      "live_prey_source": "Public HTTPS https://ironhand-apex.onrender.com (/health, /mcp, /llms.txt, /pre) + TG-008 GitHub Pages https://pjrpjr.github.io/ironhand-apex/ + Official MCP Registry io.github.pjrpjr/ironhand-apex + Causal Bazaar PR #31 (4/4 verified paid/fail-closed) + RackNerd 24x7 tmux ironhand_apex_daemon (0.0.0.0:18906 -> cash-mouth 127.0.0.1:8899)",
+      "metamorphic_proof": "Live external HTTP checks on Render /mcp tools/call (ironhand_arb_compile arb_87577af4fe44 + ironhand_contingency_hunt W912K625FA016) + 4/4 live Bazaar runs (r_f52acee8367f, r_4e964602d232, r_9463a7e41b55, r_fd5f13cb6d83) + cash-mouth 9 live escrow contracts",
       "exhausted_zero_license_bypasses": [],
-      "status": "UNBUILT",
+      "status": "FORGED_VERIFIED",
       "gate_id": "",
-      "evidence_ref": ""
+      "evidence_ref": "evidence/external_launch_receipts.json"
     }
   ]
 }

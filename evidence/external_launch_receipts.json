@@ -1,0 +1,76 @@
+{
+  "schema_version": "ironhand-external-receipts/1.0",
+  "recorded_at_utc": "2026-12-07T22:38:00Z",
+  "public_https": {
+    "service_url": "https://ironhand-apex.onrender.com",
+    "health_check": {"status": 200, "service": "ironhand-apex", "version": "1.0.0"},
+    "mcp_endpoint": "https://ironhand-apex.onrender.com/mcp",
+    "pages_portal": "https://pjrpjr.github.io/ironhand-apex/",
+    "render_service_id": "srv-dcbj738n74is73947j00"
+  },
+  "github": {
+    "repo_url": "https://github.com/pjrpjr/ironhand-apex",
+    "release_url": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.0.0",
+    "bazaar_cards_pr": "https://github.com/pjrpjr/causal-bazaar-cards/pull/31"
+  },
+  "official_mcp_registry": {
+    "server_name": "io.github.pjrpjr/ironhand-apex",
+    "version": "1.0.0",
+    "verified_api": "https://registry.modelcontextprotocol.io/v0/servers?search=ironhand-apex"
+  },
+  "causal_bazaar_verified_4_of_4": [
+    {
+      "card_id": "ironhand_protocol_parasite_distiller_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "live_datadog_distill",
+      "run_id": "r_f52acee8367f",
+      "paid_micros": 250000,
+      "ok": true,
+      "annual_incumbent_usd": 27000.0,
+      "tco_collapse_pct": 99.73
+    },
+    {
+      "card_id": "ironhand_protocol_parasite_distiller_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "ssrf_loopback_fail_closed",
+      "run_id": "r_4e964602d232",
+      "paid_micros": 0,
+      "ok": false,
+      "error": "ssrf_or_fetch_blocked:non_global_ip:127.0.0.1"
+    },
+    {
+      "card_id": "orchestrate_anyhuman_pope_compiler_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "valid_pope_and_arb_dag",
+      "run_id": "r_9463a7e41b55",
+      "paid_micros": 200000,
+      "ok": true,
+      "ai_share_bps": 7600,
+      "ai_net_spread_usd": 2736.0
+    },
+    {
+      "card_id": "orchestrate_anyhuman_pope_compiler_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "spoofed_gs1_fail_closed",
+      "run_id": "r_fd5f13cb6d83",
+      "paid_micros": 0,
+      "ok": false,
+      "error": "pope_verification_failed:invalid_gs1_check_digit"
+    }
+  ],
+  "racknerd_daemon": {
+    "tmux_session": "ironhand_apex_daemon",
+    "bind": "0.0.0.0:18906",
+    "cash_mouth_upstream": "http://127.0.0.1:8899",
+    "cash_mouth_contracts_created": 9,
+    "capsule_sha256": "5fc99fece2068cdfc5af9964769093ba83406935dc0981de950aaaa98ef31dd8",
+    "tsa_provider": "digicert.com",
+    "arb_ai_retained_pct": 76.0
+  },
+  "pending_physical_capital_gates": [
+    {
+      "gate_id": "G-07",
+      "description": "Founder escrow float / USDC funding ($0.00 balance currently on wallet 0x924A3A1C7099dC77E24562D54f3Ae10CB427CE62; real external human PoPE cash payout requires funded escrow or first customer invoice settlement via Creem)."
+    }
+  ]
+}
