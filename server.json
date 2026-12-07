@@ -2,7 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/ironhand-apex",
   "title": "IronHand Apex",
-  "description": "Active Mealy L* protocol distiller, Z3 contingency/margin allocator, Proof-of-Physical-Execution human actuator DAG, and Streamable HTTP MCP gateway.",
+  "description": "Active Mealy L* distiller, Z3 contingency/arbitrage allocator, and PoPE human actuator MCP.",
+  "websiteUrl": "https://pjrpjr.github.io/ironhand-apex/",
   "repository": {
     "url": "https://github.com/pjrpjr/ironhand-apex",
     "source": "github"
@@ -12,6 +13,14 @@
     {
       "type": "streamable-http",
       "url": "https://ironhand-apex.onrender.com/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/ironhand_protocol_parasite_distiller_v1/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/orchestrate_anyhuman_pope_compiler_v1/mcp"
     }
   ]
 }
