@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/ironhand-apex",
   "title": "IronHand Apex",
-  "description": "Active Mealy L* cleanroom SaaS distiller, Z3 contingency/arbitrage allocator, and PoPE human actuator MCP.",
+  "description": "Active Mealy L* SaaS distiller, Z3 contingency/arb allocator, and PoPE human actuator MCP.",
   "websiteUrl": "https://pjrpjr.github.io/ironhand-apex/",
   "repository": {
     "url": "https://github.com/pjrpjr/ironhand-apex",
