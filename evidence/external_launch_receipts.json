@@ -1,24 +1,64 @@
 {
-  "schema_version": "ironhand-external-receipts/1.0",
-  "recorded_at_utc": "2026-12-07T22:38:00Z",
+  "schema_version": "ironhand-external-receipts/1.1",
+  "recorded_at_utc": "2026-12-07T23:14:00Z",
+  "lifecycle_state": "HUNTING",
   "public_https": {
     "service_url": "https://ironhand-apex.onrender.com",
-    "health_check": {"status": 200, "service": "ironhand-apex", "version": "1.0.0"},
+    "health_check": {"status": 200, "service": "ironhand-apex", "version": "1.1.0"},
     "mcp_endpoint": "https://ironhand-apex.onrender.com/mcp",
+    "portals": [
+      "https://ironhand-apex.onrender.com/unpluggers",
+      "https://ironhand-apex.onrender.com/pope",
+      "https://ironhand-apex.onrender.com/arb"
+    ],
     "pages_portal": "https://pjrpjr.github.io/ironhand-apex/",
-    "render_service_id": "srv-dcbj738n74is73947j00"
+    "pages_cases_index": "https://pjrpjr.github.io/ironhand-apex/cases/",
+    "render_service_id": "srv-dcbj738n74is73947j00",
+    "render_blueprint_id": "exs-dcbj6rd9el5s73aufe80"
   },
   "github": {
     "repo_url": "https://github.com/pjrpjr/ironhand-apex",
-    "release_url": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.0.0",
-    "bazaar_cards_pr": "https://github.com/pjrpjr/causal-bazaar-cards/pull/31"
+    "release_url": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.1.0",
+    "benchmark_gist_url": "https://gist.github.com/pjrpjr/23cd35d2f4bebde8dc997b8b47719cf9",
+    "bazaar_cards_prs": [
+      "https://github.com/pjrpjr/causal-bazaar-cards/pull/31",
+      "https://github.com/pjrpjr/causal-bazaar-cards/pull/34"
+    ]
   },
   "official_mcp_registry": {
     "server_name": "io.github.pjrpjr/ironhand-apex",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "verified_api": "https://registry.modelcontextprotocol.io/v0/servers?search=ironhand-apex"
   },
-  "causal_bazaar_verified_4_of_4": [
+  "external_directories": {
+    "glama_listing_url": "https://glama.ai/mcp/servers/pjrpjr/ironhand-apex",
+    "glama_badge_svg": "https://glama.ai/mcp/servers/pjrpjr/ironhand-apex/badges/score.svg",
+    "smithery_status": "sunsetted_oct_31_2026_arcade_static_directory",
+    "github_prs": [
+      "https://github.com/TensorBlock/awesome-mcp-servers/pull/8489",
+      "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/3566",
+      "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1225"
+    ]
+  },
+  "creem_live_checkouts": {
+    "store_id": "sto_2TCpzFrWFDzrkH9SklVUhi",
+    "whale_unplugger_takeover": {
+      "product_id": "prod_7jHAySXEgNBWD3foRpStVt",
+      "price_usd": 1495.0,
+      "checkout_url": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt"
+    },
+    "contingency_audit_deposit": {
+      "product_id": "prod_6OwHaVaCYIbs7CRuIWO0d9",
+      "price_usd": 495.0,
+      "checkout_url": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9"
+    },
+    "enterprise_pope_license": {
+      "product_id": "prod_15ChBPh0DMgf7109CnOC9r",
+      "price_usd": 1995.0,
+      "checkout_url": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r"
+    }
+  },
+  "causal_bazaar_verified_6_of_6": [
     {
       "card_id": "ironhand_protocol_parasite_distiller_v1",
       "owner_id": "p2p_9c0d3f3e50ff",
@@ -56,13 +96,32 @@
       "paid_micros": 0,
       "ok": false,
       "error": "pope_verification_failed:invalid_gs1_check_digit"
+    },
+    {
+      "card_id": "ironhand_contingency_z3_auditor_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "live_usaspending_contingency_audit",
+      "run_id": "r_4ca40c529ecb",
+      "paid_micros": 300000,
+      "ok": true,
+      "recoverable_gross_usd": 36740.58,
+      "exact_conservation_verified": true
+    },
+    {
+      "card_id": "ironhand_contingency_z3_auditor_v1",
+      "owner_id": "p2p_9c0d3f3e50ff",
+      "case": "invalid_keyword_fail_closed",
+      "run_id": "r_eb0b1ad200f1",
+      "paid_micros": 0,
+      "ok": false,
+      "error": "invalid_keyword"
     }
   ],
   "racknerd_daemon": {
     "tmux_session": "ironhand_apex_daemon",
     "bind": "0.0.0.0:18906",
     "cash_mouth_upstream": "http://127.0.0.1:8899",
-    "cash_mouth_contracts_created": 9,
+    "cash_mouth_contracts_created": 14,
     "capsule_sha256": "5fc99fece2068cdfc5af9964769093ba83406935dc0981de950aaaa98ef31dd8",
     "tsa_provider": "digicert.com",
     "arb_ai_retained_pct": 76.0

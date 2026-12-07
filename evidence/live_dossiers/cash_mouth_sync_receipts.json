@@ -1,0 +1,41 @@
+{
+  "ok": true,
+  "count": 5,
+  "receipts": [
+    {
+      "ok": true,
+      "target_id": "47QFCA20F0049",
+      "contract_id": "esc_7375044e38f5731f",
+      "gross_micros": 11898135650000,
+      "status": 200
+    },
+    {
+      "ok": true,
+      "target_id": "75FCMC25FJ022",
+      "contract_id": "esc_0984c2dac8a8ece4",
+      "gross_micros": 17803381770000,
+      "status": 200
+    },
+    {
+      "ok": true,
+      "target_id": "SPE8EL26F165S",
+      "contract_id": "esc_66fc968699884a00",
+      "gross_micros": 113615130000,
+      "status": 200
+    },
+    {
+      "ok": true,
+      "target_id": "SEC_CIK0001341439",
+      "contract_id": "esc_7f50187468e1fadd",
+      "gross_micros": 683000000000000,
+      "status": 200
+    },
+    {
+      "ok": true,
+      "target_id": "SEC_CIK0001699838",
+      "contract_id": "esc_7b6b2133b2610609",
+      "gross_micros": 740000000000,
+      "status": 200
+    }
+  ]
+}

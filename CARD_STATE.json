@@ -5,19 +5,42 @@
   "scale": "civilization",
   "layer": "L2_sovereign_organism",
   "tier": "curated",
-  "lifecycle_state": "PENDING_REDTEAM",
+  "lifecycle_state": "HUNTING",
+  "version": "1.1.0",
   "github_repo": "https://github.com/pjrpjr/ironhand-apex",
-  "github_release": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.0.0",
+  "github_release": "https://github.com/pjrpjr/ironhand-apex/releases/tag/v1.1.0",
   "github_pages": "https://pjrpjr.github.io/ironhand-apex/",
+  "public_case_dossiers": "https://pjrpjr.github.io/ironhand-apex/cases/",
+  "public_benchmark_gist": "https://gist.github.com/pjrpjr/23cd35d2f4bebde8dc997b8b47719cf9",
+  "glama_listing": "https://glama.ai/mcp/servers/pjrpjr/ironhand-apex",
   "official_mcp_registry": "io.github.pjrpjr/ironhand-apex",
   "public_https_live": "https://ironhand-apex.onrender.com",
   "streamable_mcp_live": "https://ironhand-apex.onrender.com/mcp",
+  "interactive_portals": [
+    "https://ironhand-apex.onrender.com/unpluggers",
+    "https://ironhand-apex.onrender.com/pope",
+    "https://ironhand-apex.onrender.com/arb"
+  ],
+  "creem_checkouts": {
+    "whale_unplugger_takeover": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt",
+    "contingency_audit_deposit": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+    "enterprise_pope_license": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r"
+  },
   "racknerd_daemon_port": 18906,
   "cash_mouth_upstream": "http://127.0.0.1:8899",
   "bazaar_organs": [
     "ironhand_protocol_parasite_distiller_v1",
-    "orchestrate_anyhuman_pope_compiler_v1"
+    "orchestrate_anyhuman_pope_compiler_v1",
+    "ironhand_contingency_z3_auditor_v1"
   ],
-  "causal_bazaar_pr": "https://github.com/pjrpjr/causal-bazaar-cards/pull/31",
+  "causal_bazaar_prs": [
+    "https://github.com/pjrpjr/causal-bazaar-cards/pull/31",
+    "https://github.com/pjrpjr/causal-bazaar-cards/pull/34"
+  ],
+  "directory_prs": [
+    "https://github.com/TensorBlock/awesome-mcp-servers/pull/8489",
+    "https://github.com/jaw9c/awesome-remote-mcp-servers/pull/3566",
+    "https://github.com/YuzeHao2023/Awesome-MCP-Servers/pull/1225"
+  ],
   "taste_lineage": ["TG-008", "TG-016", "TG-017", "TG-030", "TG-032", "TG-033", "TG-034"]
 }

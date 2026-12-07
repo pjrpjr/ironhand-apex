@@ -10,15 +10,19 @@
       "pillar_id": "P1_WHALE_UNPLUGGER_PARASITE",
       "promised_morphology": "Live protocol parasite & cleanroom takeover targeting $20k-$500k/yr enterprise SaaS whales (Datadog, Clay Enterprise, ZoomInfo, Arcade) via Active Mealy L* + Chow W-Method distillation, live pricing-cliff extraction, 1:1 drop-in cleanroom proxy/server synthesis, and 2,500-bps perpetual human unplugger bounty contracts.",
       "required_artifact_globs": [
-        "ironhand_apex/whale_protocol_parasite.py"
+        "ironhand_apex/whale_protocol_parasite.py",
+        "ironhand_apex/cleanroom_dropins/datadog_dropin.py",
+        "ironhand_apex/cleanroom_dropins/clay_waterfall_dropin.py",
+        "ironhand_apex/cleanroom_dropins/migration_kit_compiler.py"
       ],
       "required_symbols_or_patterns": [
         "distill_live_target",
         "synthesize_cleanroom_takeover",
-        "create_unplugger_bounty_contract"
+        "create_unplugger_bounty_contract",
+        "compile_live_takeover_kit"
       ],
-      "live_prey_source": "Live SaaS pricing/OpenAPI endpoints (datadoghq.com/pricing/, clay.com/pricing, api.arcade.dev) + hn.algolia.com + Bazaar saas_pricing_cliff_extractor_quark / sovereign_dd2vm_live_compiler / openapi_graphql_mealy_testbench_quark",
-      "metamorphic_proof": "evidence/live_probe_datadog.json ($27,000/yr incumbent -> $5,385.60 fee / $1,346.40 25% unplugger) vs evidence/live_probe_clay.json ($1,902/yr incumbent -> $366.00 fee / $91.50 25% unplugger) passed verify_limb_fidelity.py --metamorphic-diff + Bazaar r_f52acee8367f",
+      "live_prey_source": "Live SaaS pricing/OpenAPI endpoints (datadoghq.com/pricing/, sentry.io/pricing/, clay.com/pricing) + Cloudflare DoH/RDAP/GitHub/HN + Bazaar saas_pricing_cliff_extractor_quark / sovereign_dd2vm_live_compiler / openapi_graphql_mealy_testbench_quark",
+      "metamorphic_proof": "evidence/live_probe_datadog.json ($27,000/yr) vs evidence/live_probe_clay.json ($1,902/yr) + evidence/live_takeover_kits_summary.json (Datadog 10/10, Sentry 5/5, Clay 4/4 live HTTP wire-parity kits + DigiCert RFC-3161 TSA) + Bazaar r_f52acee8367f",
       "exhausted_zero_license_bypasses": [],
       "status": "FORGED_VERIFIED",
       "gate_id": "",
@@ -29,15 +33,17 @@
       "promised_morphology": "Zero-upfront 25%-40% pure contingency interceptor ($50k-$2M/deal) combining live USASpending federal awards, Section 232 duty drawback, SaaS renewal cliffs, patent/505(b)(2) breakouts, RFC-3161 TSA sealing, and a real symbolic Z3 Optimize allocator solving multi-pipeline IC/IR & capital constraints.",
       "required_artifact_globs": [
         "ironhand_apex/contingency_hunter.py",
-        "ironhand_apex/z3_predator_allocator.py"
+        "ironhand_apex/z3_predator_allocator.py",
+        "ironhand_apex/outreach_striker.py"
       ],
       "required_symbols_or_patterns": [
         "z3\\.Real|z3\\.Int|z3\\.Optimize",
         "scan_live_contingency_prey",
-        "build_sealed_contingency_dossier"
+        "build_sealed_contingency_dossier",
+        "dispatch_verified_dossier"
       ],
-      "live_prey_source": "Live api.usaspending.gov awards API (observability: Z3 total $8,852.61 vs cybersecurity: Z3 total $7,893,520.70) + hn.algolia.com + Bazaar us_trade_tariff_sec232_oracle_live / verifiable_savings_x402_invoice_molecule / multi_tsa_rfc3161_failover_molecule (digicert.com DER sealed)",
-      "metamorphic_proof": "test_z3_symbolic_allocator_distinct_scenarios + live observability ($8,852.61) vs cybersecurity ($7,893,520.70) USASpending Z3 allocations + RFC-3161 sealed capsules in evidence/contingency_capsules.jsonl",
+      "live_prey_source": "Live api.usaspending.gov + data.sec.gov XBRL CompanyFacts (Oracle $34.15B, Confluent $37M) + hn.algolia.com + Bazaar smeltgate_232_usitc_oracle_live (r_aa53077965aa) / verifiable_savings_x402_invoice_molecule (5/5 live) / multi_tsa_rfc3161_failover_molecule (7/7 DigiCert DER) + 3 live Creem SKUs + GitHub Gist 23cd35d2f4bebde8dc997b8b47719cf9",
+      "metamorphic_proof": "7 distinct live RFC-3161 DigiCert-sealed dossiers in evidence/live_dossiers/ (5 quantified targets with distinct Z3 sat allocations + 5/5 live PD-005 invoices + 2 HN leads with strict None USD) + Cash-Mouth 14 live escrow contracts + Bazaar ironhand_contingency_z3_auditor_v1 (r_4ca40c529ecb paid $0.30, r_eb0b1ad200f1 $0 fail-closed)",
       "exhausted_zero_license_bypasses": [],
       "status": "FORGED_VERIFIED",
       "gate_id": "",
@@ -48,15 +54,18 @@
       "promised_morphology": "0-base-salary Orchestrate-AnyHuman civilization compiler converting global humans/closers/unpluggers/arbitrage nodes into PoPE-verified outcome contracts (WGS84 geofence, anti-teleportation kinematics, GS1 check-digit, Decimal receipt triangulation, homoglyph guard, Reverse-VCG auction, partitioned >=70% spread physical-gate arbitrage) with real external AgentMail/webhook dispatch and Exact-Fraction cash-mouth waterfall escrow settlement.",
       "required_artifact_globs": [
         "ironhand_apex/human_compiler_pope.py",
-        "ironhand_apex/physical_arb_splitter.py"
+        "ironhand_apex/physical_arb_splitter.py",
+        "ironhand_apex/live_arb_scanner.py",
+        "ironhand_apex/a2h_portal.py"
       ],
       "required_symbols_or_patterns": [
         "verify_pope_physical_proof",
         "dispatch_human_challenge_external",
-        "compile_partitioned_arb_dag"
+        "compile_partitioned_arb_dag",
+        "select_vcg_winner"
       ],
-      "live_prey_source": "Live Bazaar live_gpu_and_llm_compute_arb_oracle (76.0% AI retained spread in daemon cycle) + orchestrate_anyhuman_pope_compiler_v1 (r_9463a7e41b55 28.35m geofence/GS1/Decimal pass, r_fd5f13cb6d83 spoofed GS1 $0 fail-closed) + live sibling cash-mouth escrow gateway (9 contracts recorded)",
-      "metamorphic_proof": "test_pope_physical_verification_and_anti_fraud + test_partitioned_arbitrage_and_unplugger_contract + live Bazaar r_9463a7e41b55 ($2,736 AI net vs $864 human split) vs r_fd5f13cb6d83 fail-closed $0; note real funded escrow disbursement remains gated by Founder capital pool G-07.",
+      "live_prey_source": "Live 4-venue scan (Bazaar GPU/Cloud oracles + Azure Retail Prices + Vast.ai: 31 spreads -> 12 Z3 DAGs at 76.0% AI spread, $269,656.27 AI net vs $85,154.61 human pool) + interactive TG-008 portals (/unpluggers, /pope, /arb) + orchestrate_anyhuman_pope_compiler_v1 (r_9463a7e41b55 / r_fd5f13cb6d83) + cash-mouth (14 contracts)",
+      "metamorphic_proof": "test_pope_physical_verification_and_anti_fraud + test_live_arb_scanner_metamorphic_distinct_market_snapshots + test_reverse_vcg_bid_store_sqlite_wal_and_second_price_clearing + live Bazaar r_9463a7e41b55 ($2,736 AI net vs $864 human split) vs r_fd5f13cb6d83 fail-closed $0; note real funded escrow disbursement remains gated by Founder capital pool G-07.",
       "exhausted_zero_license_bypasses": [],
       "status": "FORGED_VERIFIED",
       "gate_id": "G-07",
@@ -64,7 +73,7 @@
     },
     {
       "pillar_id": "P4_PUBLIC_LIVE_ENGINE_AND_BAZAAR_COMPOUNDING",
-      "promised_morphology": "Non-loopback 0.0.0.0 live HTTP + Streamable HTTP /mcp + interactive takeover portal deployed on public HTTPS + 24x7 US RackNerd hunting daemon + 2 paid curated Causal Bazaar organs on bazaar.fastmesh.dev (via causal-bazaar-cards PR) + public MIT GitHub repo pjrpjr/ironhand-apex + Official MCP Registry + cash-mouth Creem/x402 integration.",
+      "promised_morphology": "Non-loopback 0.0.0.0 live HTTP + Streamable HTTP /mcp (7 tools) + interactive TG-008 takeover/PoPE/arb portals (/unpluggers, /pope, /arb) deployed on public HTTPS + 24x7 US RackNerd hunting daemon + 3 paid curated Causal Bazaar organs on bazaar.fastmesh.dev (PR #31 & #34) + public MIT GitHub repo pjrpjr/ironhand-apex v1.1.0 + Official MCP Registry v1.1.0 + Glama + external awesome-MCP directories + live Creem SKUs & Cash-Mouth escrow.",
       "required_artifact_globs": [
         "ironhand_apex/ironhand_server.py",
         "ironhand_apex/ironhand_daemon.py"
@@ -74,8 +83,8 @@
         "ThreadingHTTPServer",
         "run_hunt_cycle"
       ],
-      "live_prey_source": "Public HTTPS https://ironhand-apex.onrender.com (/health, /mcp, /llms.txt, /pre) + TG-008 GitHub Pages https://pjrpjr.github.io/ironhand-apex/ + Official MCP Registry io.github.pjrpjr/ironhand-apex + Causal Bazaar PR #31 (4/4 verified paid/fail-closed) + RackNerd 24x7 tmux ironhand_apex_daemon (0.0.0.0:18906 -> cash-mouth 127.0.0.1:8899)",
-      "metamorphic_proof": "Live external HTTP checks on Render /mcp tools/call (ironhand_arb_compile arb_87577af4fe44 + ironhand_contingency_hunt W912K625FA016) + 4/4 live Bazaar runs (r_f52acee8367f, r_4e964602d232, r_9463a7e41b55, r_fd5f13cb6d83) + cash-mouth 9 live escrow contracts",
+      "live_prey_source": "Public HTTPS https://ironhand-apex.onrender.com v1.1.0 (/health, /mcp, /unpluggers, /pope, /arb, /v1/a2h/bids, /v1/arb/live, /v1/takeover/kit, /llms.txt, /pre) + TG-008 Pages https://pjrpjr.github.io/ironhand-apex/ (+ /cases/) + Official MCP Registry io.github.pjrpjr/ironhand-apex v1.1.0 + Glama + 3 awesome-MCP PRs + 3 Causal Bazaar organs (6/6 verified) + RackNerd 24x7 tmux ironhand_apex_daemon (0.0.0.0:18906 -> cash-mouth 127.0.0.1:8899)",
+      "metamorphic_proof": "24/24 unit/metamorphic tests PASS (0 ResourceWarnings) + live Render v1.1.0 HTTPS probes + 6/6 live Bazaar runs (r_f52acee8367f, r_4e964602d232, r_9463a7e41b55, r_fd5f13cb6d83, r_4ca40c529ecb, r_eb0b1ad200f1) + 3 live Creem checkouts + public GitHub Gist + 14+ Cash-Mouth contracts",
       "exhausted_zero_license_bypasses": [],
       "status": "FORGED_VERIFIED",
       "gate_id": "",

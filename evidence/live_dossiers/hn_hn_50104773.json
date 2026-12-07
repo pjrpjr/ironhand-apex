@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "schema_version": "ironhand-contingency-dossier/2.0",
+  "sealed_at_utc": "2026-12-07T23:00:07Z",
+  "target_id": "hn_50104773",
+  "source": "hn.algolia.com",
+  "feed_type": "saas_bill_shock_signal",
+  "source_url": "https://news.ycombinator.com/item?id=50104773",
+  "recipient_name": "Major Outage on Cloudflare",
+  "agency": "",
+  "naics_code": "",
+  "sec_cik": "",
+  "sec_form": "",
+  "sec_xbrl_basis": {},
+  "economics": {
+    "observed_baseline_usd": null,
+    "recovery_basis": "unquantified_signal_no_observed_usd",
+    "recoverable_gross_usd": null,
+    "contingency_fee_bps": 3000,
+    "total_contingency_fee_usd": null,
+    "human_closer_bps": 1500,
+    "human_closer_payout_usd": null,
+    "ironhand_net_usd": null,
+    "client_net_retained_usd": null,
+    "upfront_client_fee_usd": 0.0
+  },
+  "z3_symbolic_proof": null,
+  "pd005_invoice_ok": false,
+  "pd005_invoice": null,
+  "creem_checkout_url": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+  "mcp_endpoint": "https://ironhand-apex.onrender.com/mcp",
+  "dossier_sha256": "1466404c3568a24cea051364ee29ddefd325a29d001e09a593b0852f9e7c4a01",
+  "signature": {
+    "sha256": "ceb5b30eef20d2f80685967ff1348cf6832f085653bf9a447055f43ad22ed7b8",
+    "hmac_sha256": "197f68c447f9c325b0d7272810957465bede7e3ca04c500ab7f6349dcf63a7ab",
+    "algorithm": "HMAC-SHA256+SHA256-JCS"
+  },
+  "tsa_receipt": {
+    "ok": true,
+    "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+    "tsa_provider": "digicert.com",
+    "gen_time_utc": "2026-12-07T23:00:08Z",
+    "tsr_sha256": "54fc8b95d89604c97c0e77c445c815fce5bab214e6156df5edb03c3436593414",
+    "serial_number_hex": "0x820c075281a5b34335895e0bc67c400c",
+    "digest_verified": true
+  }
+}

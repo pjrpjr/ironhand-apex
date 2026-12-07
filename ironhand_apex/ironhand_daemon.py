@@ -12,11 +12,12 @@ import time
 from typing import Any, Dict, List, Optional
 import urllib.request
 
-from .common import invoke_bazaar_card, sha256_jcs, stamp_rfc3161, utc_now_iso
+from .a2h_portal import handle_arb_live
+from .common import sha256_jcs, stamp_rfc3161, utc_now_iso
 from .contingency_hunter import build_sealed_contingency_dossier, scan_live_contingency_prey
 from .ironhand_server import IronHandCore, make_handler
-from .physical_arb_splitter import compile_partitioned_arb_dag
-from .whale_protocol_parasite import distill_live_target, synthesize_cleanroom_takeover
+from .outreach_striker import sync_dossier_to_cash_mouth
+from .whale_protocol_parasite import compile_live_takeover_kit, distill_live_target, synthesize_cleanroom_takeover
 
 
 def _post_external_json(url: str, payload: Dict[str, Any], headers: Optional[Dict[str, str]] = None, timeout: float = 10.0) -> Dict[str, Any]:
@@ -144,8 +145,18 @@ def run_hunt_cycle(
     ev_dir = workspace_dir / "evidence"
     ev_dir.mkdir(parents=True, exist_ok=True)
 
-    # 1. Pipeline 1: Live SaaS Whale Protocol Distillation + Cleanroom Takeover Synthesis
-    whale = distill_live_target(
+    # 1. Pipeline 1: Live SaaS Whale Protocol Distillation + Runnable Drop-In Takeover Kit
+    whale_kit = compile_live_takeover_kit(
+        target_name="Datadog",
+        pricing_url="https://www.datadoghq.com/pricing/",
+        customer_domain="datadoghq.com",
+        seat_count=100,
+        takeover_host_url=core.public_url,
+        out_dir=core.state_dir / "takeover_kits",
+        verify_wire_parity=True,
+        include_tsa=True,
+    )
+    whale = whale_kit if whale_kit.get("ok") else distill_live_target(
         target_name="Datadog",
         pricing_url="https://www.datadoghq.com/pricing/",
         seat_count=100,
@@ -164,67 +175,47 @@ def run_hunt_cycle(
                 human_bps=2500,
             )
 
-    # 2. Pipeline 2: Live USASpending + HN + Z3 Contingency Hunt + RFC-3161 Sealed Dossier
-    prey_scan = scan_live_contingency_prey(keyword="observability", limit=4)
+    # 2. Pipeline 2: Multi-Source Live USASpending + SEC EDGAR XBRL + HN + Sec232 Contingency Hunt
+    prey_scan = scan_live_contingency_prey(
+        keyword="observability",
+        limit=4,
+        include_sec_edgar=True,
+        include_bazaar_oracles=True,
+    )
     sealed_dossiers: List[Dict[str, Any]] = []
-    for aw in (prey_scan.get("usaspending_awards") or [])[:2]:
-        dos = build_sealed_contingency_dossier(aw, contingency_bps=3000, human_closer_bps=1500, evidence_dir=ev_dir)
+    cash_mouth_dossier_syncs = 0
+    quantified_candidates: List[Dict[str, Any]] = []
+    for item in (prey_scan.get("usaspending_awards") or [])[:2]:
+        quantified_candidates.append(item)
+    for item in (prey_scan.get("sec_edgar_disclosures") or [])[:1]:
+        quantified_candidates.append(item)
+    for item in quantified_candidates:
+        dos = build_sealed_contingency_dossier(item, contingency_bps=3000, human_closer_bps=1500, evidence_dir=ev_dir)
         sealed_dossiers.append(dos)
         if dos.get("ok") and cash_mouth_url:
-            fee_usd = (dos.get("economics") or {}).get("total_contingency_fee_usd")
-            if fee_usd:
-                sync_escrow_to_cash_mouth(
-                    cash_mouth_url,
-                    buyer_id=f"contingency:{aw['target_id']}",
-                    target_slug="ironhand-contingency-recovery",
-                    gross_usd=float(fee_usd),
-                    human_bps=1500,
-                )
+            cm_res = sync_dossier_to_cash_mouth(dos, cash_mouth_url)
+            if cm_res.get("ok"):
+                cash_mouth_dossier_syncs += 1
 
-    # 3. Pipeline 3: Live GPU/Compute Arbitrage Spread -> Partitioned Physical-Gate DAG (>=70% AI margin)
-    gpu_oracle = invoke_bazaar_card(
-        "live_gpu_and_llm_compute_arb_oracle",
-        {"action": "gpu_pareto"},
-        idem_key=f"ih-gpu-arb-{utc_now_iso()[:13]}",
-        max_price_micros=6_000,
+    # 3. Pipeline 3: Multi-Venue Live GPU/Cloud Arbitrage Scan -> Partitioned Physical-Gate DAGs (>=70% AI margin)
+    arb_scan = handle_arb_live(
+        core,
+        force_refresh=True,
+        hours_per_block=720,
+        human_budget_bps_cap=2400,
     )
-    gpu_out = gpu_oracle.get("output") if isinstance(gpu_oracle.get("output"), dict) else {}
-    flagships = gpu_out.get("flagship_gpu_arbitrage") if isinstance(gpu_out.get("flagship_gpu_arbitrage"), dict) else {}
-    arb_dag: Dict[str, Any] = {"ok": False, "skipped": True}
-    best_family = ""
-    best_buy_hr: Optional[float] = None
-    best_sell_hr: Optional[float] = None
-    for fam, stats in flagships.items():
-        if not isinstance(stats, dict):
-            continue
-        low_hr = stats.get("cheapest_usd_per_gpu_hr")
-        high_hr = stats.get("max_usd_per_gpu_hr")
-        if isinstance(low_hr, (int, float)) and isinstance(high_hr, (int, float)) and high_hr > low_hr > 0:
-            if best_sell_hr is None or (high_hr - low_hr) > (best_sell_hr - (best_buy_hr or 0.0)):
-                best_family = str(fam)
-                best_buy_hr = float(low_hr)
-                best_sell_hr = float(high_hr)
-    if best_buy_hr is not None and best_sell_hr is not None:
-        # 720 GPU-hours (1 month 1x node equivalent derived directly from live hourly spread)
-        arb_dag = compile_partitioned_arb_dag(
-            asset_name=f"Live Spot-to-Enterprise {best_family} Monthly Block (720h)",
-            buy_venue="vast_spot_live",
-            sell_venue="enterprise_gpu_ondemand",
-            buy_cost_usd=round(best_buy_hr * 720.0, 2),
-            sell_proceeds_usd=round(best_sell_hr * 720.0, 2),
-            physical_gates=["operator_kyc_gate", "physical_hardware_attestation", "settlement_escrow"],
-            human_budget_bps_cap=2400,
-        )
-        if arb_dag.get("ok") and cash_mouth_url:
-            spread_usd = float(arb_dag.get("net_gross_spread_usd") or 0.0)
-            if spread_usd > 0:
-                sync_escrow_to_cash_mouth(
-                    cash_mouth_url,
-                    buyer_id=f"arb:{best_family}",
-                    target_slug="ironhand-physical-arb",
-                    gross_usd=spread_usd,
-                    human_bps=int(arb_dag.get("human_share_bps") or 2000),
-                )
+    compiled_dags = arb_scan.get("compiled_dags") if isinstance(arb_scan.get("compiled_dags"), list) else []
+    arb_dag: Dict[str, Any] = compiled_dags[0] if compiled_dags and isinstance(compiled_dags[0], dict) else {"ok": False, "skipped": True}
+    if arb_dag.get("ok") and cash_mouth_url:
+        spread_usd = float(arb_dag.get("net_gross_spread_usd") or 0.0)
+        if spread_usd > 0:
+            sync_escrow_to_cash_mouth(
+                cash_mouth_url,
+                buyer_id=f"arb:{arb_dag.get('arb_id') or arb_dag.get('asset_name') or 'multi_venue'}",
+                target_slug="ironhand-physical-arb",
+                gross_usd=spread_usd,
+                human_bps=int(arb_dag.get("human_share_bps") or 2000),
+            )
 
     # 4. External route sync + public GitHub Gist brief when configured
     route_sync = register_public_route(route_registry_url, service_name="ironhand-apex", public_url=core.public_url)
@@ -236,14 +227,19 @@ def run_hunt_cycle(
     )
 
     capsule = {
-        "ok": bool(whale.get("ok") or prey_scan.get("ok")),
+        "ok": bool(whale.get("ok") or prey_scan.get("ok") or arb_scan.get("ok")),
         "cycled_at_utc": utc_now_iso(),
         "whale_target": whale.get("target_name"),
         "whale_lstar_states": (whale.get("lstar_stats") or {}).get("states_learned"),
+        "whale_wire_parity_ok": bool((whale.get("wire_parity_verification") or {}).get("ok")),
         "whale_escrow_ok": bool(whale_escrow.get("ok")),
         "usaspending_awards_found": prey_scan.get("usaspending_awards_count", 0),
+        "sec_edgar_disclosures_found": prey_scan.get("sec_edgar_disclosures_count", 0),
+        "hn_leads_found": prey_scan.get("hn_leads_count", 0),
         "z3_sat_status": (prey_scan.get("z3_allocation") or {}).get("sat_status"),
         "sealed_dossiers_count": len(sealed_dossiers),
+        "cash_mouth_dossier_syncs": cash_mouth_dossier_syncs,
+        "arb_live_dags_count": len(compiled_dags),
         "arb_ai_retained_pct": arb_dag.get("ai_retained_pct"),
         "route_sync": route_sync,
         "gist_sync": gist_sync,

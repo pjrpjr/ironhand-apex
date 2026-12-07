@@ -1,0 +1,54 @@
+{
+  "ok": true,
+  "schema_version": "ironhand-creem-catalog/1.0",
+  "updated_at_utc": "2026-12-07T22:53:53Z",
+  "store_id": "sto_2TCpzFrWFDzrkH9SklVUhi",
+  "legacy_store_product_ref": "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9",
+  "created_count": 3,
+  "tiers": {
+    "whale_unplugger_takeover": {
+      "ok": true,
+      "tier_key": "whale_unplugger_takeover",
+      "action": "created_live",
+      "product_id": "prod_7jHAySXEgNBWD3foRpStVt",
+      "name": "IronHand Apex — Whale Unplugger Takeover ($1,495)",
+      "price_usd": 1495.0,
+      "currency": "USD",
+      "billing_type": "onetime",
+      "status": "active",
+      "checkout_url": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt",
+      "http_verified_status": 200
+    },
+    "contingency_audit_deposit": {
+      "ok": true,
+      "tier_key": "contingency_audit_deposit",
+      "action": "created_live",
+      "product_id": "prod_6OwHaVaCYIbs7CRuIWO0d9",
+      "name": "IronHand Apex — Zero-Upfront Contingency Engagement / Audit Deposit ($495)",
+      "price_usd": 495.0,
+      "currency": "USD",
+      "billing_type": "onetime",
+      "status": "active",
+      "checkout_url": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+      "http_verified_status": 200
+    },
+    "enterprise_pope_license": {
+      "ok": true,
+      "tier_key": "enterprise_pope_license",
+      "action": "created_live",
+      "product_id": "prod_15ChBPh0DMgf7109CnOC9r",
+      "name": "IronHand Apex — Enterprise PoPE License ($1,995)",
+      "price_usd": 1995.0,
+      "currency": "USD",
+      "billing_type": "onetime",
+      "status": "active",
+      "checkout_url": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r",
+      "http_verified_status": 200
+    }
+  },
+  "checkout_urls": {
+    "whale_unplugger_takeover": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt",
+    "contingency_audit_deposit": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+    "enterprise_pope_license": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r"
+  }
+}

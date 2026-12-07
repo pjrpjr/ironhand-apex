@@ -1,0 +1,741 @@
+{
+  "schema_version": "ironhand-live-takeover-kits/1.0",
+  "generated_at_utc": "2026-12-07T22:57:33Z",
+  "execution_host": "racknerd-us-direct-dns",
+  "targets_compiled": [
+    "datadog",
+    "sentry",
+    "clay"
+  ],
+  "all_ok": true,
+  "all_wire_parity_verified": true,
+  "all_tsa_receipts_verified": true,
+  "kits": {
+    "datadog": {
+      "ok": true,
+      "compiled_at_utc": "2026-12-07T22:56:55Z",
+      "target_name": "Datadog",
+      "slug": "datadog",
+      "adapter_kind": "datadog",
+      "pricing_url": "https://www.datadoghq.com/pricing/",
+      "openapi_url": "",
+      "customer_domain": "datadoghq.com",
+      "seat_count": 100,
+      "pricing_intel": {
+        "ok": true,
+        "source": "live_http_html_parser",
+        "final_url": "https://www.datadoghq.com/pricing/",
+        "annual_incumbent_usd": 27000.0,
+        "billing_unit": "per_seat_or_host_monthly",
+        "tiers_count": 9,
+        "sampled_usd_rates": [
+          15.0,
+          19.0,
+          20.0,
+          22.0,
+          23.0,
+          31.0,
+          34.0,
+          35.0
+        ]
+      },
+      "hn_pain_signals_count": 1,
+      "hn_pain_signals": [
+        {
+          "object_id": "37558357",
+          "title": "Show HN: HyperDX – open-source dev-friendly Datadog alternative",
+          "author": "mikeshi42",
+          "points": 722,
+          "num_comments": 163,
+          "url": "https://github.com/hyperdxio/hyperdx",
+          "hn_url": "https://news.ycombinator.com/item?id=37558357",
+          "created_at": "2023-09-18T16:25:10Z"
+        }
+      ],
+      "lstar_stats": {
+        "rounds": 1,
+        "states_learned": 4,
+        "w_set": [
+          [
+            "POST_V1_DATADOG_INGEST"
+          ],
+          [
+            "GET_V1_HEALTH"
+          ]
+        ],
+        "w_method_sequences_checked": 48,
+        "counterexamples_resolved": [],
+        "oracle_stats": {
+          "resets": 105,
+          "steps": 355,
+          "cached_prefixes": 105
+        }
+      },
+      "differential_equivalence": {
+        "sequences_checked": 128,
+        "adversarial_mismatches": 0,
+        "equivalence_verified": true,
+        "fsm_sha256": "6037a07b8bc50228cffa80ea714200e56b9681dc6b0677b20db38c0584a5c3c0"
+      },
+      "dd2vm_witness": {
+        "ok": true,
+        "coverage": {
+          "total_queries": 3,
+          "mapped_queries": 2,
+          "unmapped_queries": 1,
+          "coverage_pct": 66.67,
+          "total_monitors": 3,
+          "mapped_monitors": 2,
+          "unmapped_monitors": 1,
+          "monitor_coverage_pct": 66.67,
+          "total_dashboards": 0,
+          "total_dashboard_queries": 0,
+          "mapped_dashboard_queries": 0,
+          "unmapped_dashboard_queries": 0,
+          "dashboard_coverage_pct": 100.0
+        },
+        "parity_pct": 66.67,
+        "run_id": "r_09c5854913da"
+      },
+      "bazaar_pd006_witness": {},
+      "economics": {
+        "annual_incumbent_usd": 27000.0,
+        "cleanroom_infra_cost_usd": 72.0,
+        "annual_gross_savings_usd": 26928.0,
+        "ironhand_takeover_fee_usd": 5385.6,
+        "human_unplugger_perpetual_25pct_usd": 1346.4,
+        "tco_collapse_pct": 99.73
+      },
+      "unplugger_bounty_agreement": {
+        "schema_version": "unplugger-bounty/1.0",
+        "status": "ACTIVE_OFFER_READY",
+        "created_at_utc": "2026-12-07T22:56:54Z",
+        "target_name": "Datadog",
+        "customer_domain": "datadoghq.com",
+        "annual_displaced_spend_usd": 27000.0,
+        "ironhand_annual_takeover_revenue_usd": 5400.0,
+        "unplugger_recurring_bps": 2500,
+        "unplugger_share_bps": 2500,
+        "unplugger_annual_payout_usd": 1350.0,
+        "ironhand_net_retained_usd": 4050.0,
+        "upfront_base_salary_usd": 0.0,
+        "payout_condition": "SETTLED_EXTERNAL_WIRE_OR_CREEM_OR_USDC_ONLY",
+        "closer_email": "",
+        "signature": {
+          "sha256": "57c7061e4c8b2eef16c87c772c3e18d9c85ebe73a86e6810d25c501ee09248ad",
+          "hmac_sha256": "46b50c1a7d3672305bdbd6e19956e24a216f4ae55520784fa86222b682c3cea2",
+          "algorithm": "HMAC-SHA256+SHA256-JCS"
+        }
+      },
+      "bundle": {
+        "bundle_dir": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/datadog",
+        "manifest_path": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/datadog/manifest.json",
+        "bundle_sha256": "f5abb5aea506459b890a77c0bfb0a4d1c40eaf08694b2afd1331a03991054ccc",
+        "default_port": 8126,
+        "files_count": 11,
+        "files": [
+          ".env.example",
+          "Dockerfile",
+          "cleanroom_adapter.py",
+          "cleanroom_fsm.py",
+          "common.py",
+          "datadog-agent-dropin.conf",
+          "datadog-cleanroom-values.yaml",
+          "docker-compose.yml",
+          "manifest.json",
+          "migrate.sh",
+          "unplugger_bounty_agreement.json"
+        ]
+      },
+      "wire_parity_verification": {
+        "ok": true,
+        "adapter_kind": "datadog",
+        "checks_passed": 10,
+        "checks_total": 10,
+        "checks": [
+          {
+            "check": "GET /health",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /api/v1/validate (reject invalid key)",
+            "status": 403,
+            "passed": true
+          },
+          {
+            "check": "GET /api/v1/validate (accept valid key)",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "POST /api/v1/monitor",
+            "status": 201,
+            "passed": true
+          },
+          {
+            "check": "POST /api/v2/series (gzip)",
+            "status": 202,
+            "passed": true
+          },
+          {
+            "check": "POST /api/v1/series",
+            "status": 202,
+            "passed": true
+          },
+          {
+            "check": "POST /api/v2/logs (gzip)",
+            "status": 202,
+            "passed": true
+          },
+          {
+            "check": "GET /api/v1/query",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /api/v1/alerts (threshold triggered)",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /metrics (Prometheus)",
+            "status": 200,
+            "passed": true
+          }
+        ],
+        "verified_at_utc": "2026-12-07T22:56:54Z"
+      },
+      "customer_domain_enrichment": null,
+      "distillation_digest_sha256": "eb5e7195af1950e5a1d72c6a43e6ae4f38dec5a1ce6202125000c55c2801f5dd",
+      "distillation_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:53Z",
+        "tsr_sha256": "b14542d34773a93f1e41892d7b5a28ecd721ddb8f4ca2c1f46efc67cc374c302",
+        "serial_number_hex": "0x97ae62e3cd94c94dc70a1e785227c301",
+        "digest_verified": true
+      },
+      "bundle_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:55Z",
+        "tsr_sha256": "590bd4f59486e021879fe9bdc3efa8bdc0c4a3b6a36cd9438d8830bc7c2e065b",
+        "serial_number_hex": "0xcc24410700b4ae8c18ac9c5a425ae792",
+        "digest_verified": true
+      },
+      "digest_sha256": "e7c4bd4f319ea62c0aed9b12a7c9e0b1a57a5d30b1a85888ff2ba3bb815bb68b",
+      "tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:55Z",
+        "tsr_sha256": "590bd4f59486e021879fe9bdc3efa8bdc0c4a3b6a36cd9438d8830bc7c2e065b",
+        "serial_number_hex": "0xcc24410700b4ae8c18ac9c5a425ae792",
+        "digest_verified": true
+      },
+      "migration_kit_snippet_keys": [
+        "docker_compose_yml",
+        "env_file",
+        "helm_values_yaml",
+        "migrate_sh"
+      ]
+    },
+    "sentry": {
+      "ok": true,
+      "compiled_at_utc": "2026-12-07T22:56:59Z",
+      "target_name": "Sentry",
+      "slug": "sentry",
+      "adapter_kind": "sentry",
+      "pricing_url": "https://sentry.io/pricing/",
+      "openapi_url": "",
+      "customer_domain": "sentry.io",
+      "seat_count": 100,
+      "pricing_intel": {
+        "ok": true,
+        "source": "live_http_html_parser",
+        "final_url": "https://sentry.io/pricing/",
+        "annual_incumbent_usd": 330.0,
+        "billing_unit": "per_org_monthly",
+        "tiers_count": 4,
+        "sampled_usd_rates": [
+          1.0,
+          26.0,
+          29.0,
+          89.0
+        ]
+      },
+      "hn_pain_signals_count": 1,
+      "hn_pain_signals": [
+        {
+          "object_id": "46942551",
+          "title": "Show HN: Molinar – Open-source alternative to ai.com (AGPL-3.0)",
+          "author": "novelica",
+          "points": 3,
+          "num_comments": 0,
+          "url": "https://business.molinar.ai",
+          "hn_url": "https://news.ycombinator.com/item?id=46942551",
+          "created_at": "2026-02-09T07:29:20Z"
+        }
+      ],
+      "lstar_stats": {
+        "rounds": 1,
+        "states_learned": 4,
+        "w_set": [
+          [
+            "POST_V1_SENTRY_INGEST"
+          ],
+          [
+            "GET_V1_HEALTH"
+          ]
+        ],
+        "w_method_sequences_checked": 48,
+        "counterexamples_resolved": [],
+        "oracle_stats": {
+          "resets": 105,
+          "steps": 355,
+          "cached_prefixes": 105
+        }
+      },
+      "differential_equivalence": {
+        "sequences_checked": 128,
+        "adversarial_mismatches": 0,
+        "equivalence_verified": true,
+        "fsm_sha256": "25de886454deb3bd828e9f290f69749ae015e53363184438f0c6446ab06dcb89"
+      },
+      "dd2vm_witness": {},
+      "bazaar_pd006_witness": {},
+      "economics": {
+        "annual_incumbent_usd": 330.0,
+        "cleanroom_infra_cost_usd": 72.0,
+        "annual_gross_savings_usd": 258.0,
+        "ironhand_takeover_fee_usd": 51.6,
+        "human_unplugger_perpetual_25pct_usd": 12.9,
+        "tco_collapse_pct": 78.18
+      },
+      "unplugger_bounty_agreement": {
+        "schema_version": "unplugger-bounty/1.0",
+        "status": "ACTIVE_OFFER_READY",
+        "created_at_utc": "2026-12-07T22:56:58Z",
+        "target_name": "Sentry",
+        "customer_domain": "sentry.io",
+        "annual_displaced_spend_usd": 330.0,
+        "ironhand_annual_takeover_revenue_usd": 66.0,
+        "unplugger_recurring_bps": 2500,
+        "unplugger_share_bps": 2500,
+        "unplugger_annual_payout_usd": 16.5,
+        "ironhand_net_retained_usd": 49.5,
+        "upfront_base_salary_usd": 0.0,
+        "payout_condition": "SETTLED_EXTERNAL_WIRE_OR_CREEM_OR_USDC_ONLY",
+        "closer_email": "",
+        "signature": {
+          "sha256": "343f6b0694692c596266ed799cf1f3d6207165c5bd7e720ef1317ed14a893585",
+          "hmac_sha256": "33bf7d7d47f226d4cf7e07695bfaf299c31ca15ea1b196a8bdd936db0db6c1f6",
+          "algorithm": "HMAC-SHA256+SHA256-JCS"
+        }
+      },
+      "bundle": {
+        "bundle_dir": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/sentry",
+        "manifest_path": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/sentry/manifest.json",
+        "bundle_sha256": "61afcfa436aa1d6914d19bcf99e9a699a6392b0b0f88c389b42ca1ed2a50ae93",
+        "default_port": 8128,
+        "files_count": 9,
+        "files": [
+          ".env.example",
+          "Dockerfile",
+          "cleanroom_adapter.py",
+          "cleanroom_fsm.py",
+          "common.py",
+          "docker-compose.yml",
+          "manifest.json",
+          "migrate.sh",
+          "unplugger_bounty_agreement.json"
+        ]
+      },
+      "wire_parity_verification": {
+        "ok": true,
+        "adapter_kind": "sentry",
+        "checks_passed": 5,
+        "checks_total": 5,
+        "checks": [
+          {
+            "check": "GET /health",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "POST /api/1/envelope/ (gzip)",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "POST /api/1/store/",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /api/0/projects/default/1/issues/",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /metrics (Prometheus)",
+            "status": 200,
+            "passed": true
+          }
+        ],
+        "verified_at_utc": "2026-12-07T22:56:58Z"
+      },
+      "customer_domain_enrichment": null,
+      "distillation_digest_sha256": "a32063d580aef39819cb6e6b805e1e72c51a42dc0b1b80e0861ea1e21eec557e",
+      "distillation_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:57Z",
+        "tsr_sha256": "a03fd469c7369d6935a5d0533d25b5706060d1a5dd8f119e3de8d1804131fe16",
+        "serial_number_hex": "0xedd785ff9b8bddf8161d90a395674046",
+        "digest_verified": true
+      },
+      "bundle_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:59Z",
+        "tsr_sha256": "2bffba519cfb472bf3adef5ae479931f107ed4b807d1ff2580ef3c9e76772ee9",
+        "serial_number_hex": "0xb97b9307778f53807c58afc0307f006a",
+        "digest_verified": true
+      },
+      "digest_sha256": "3094458d78928ca1dcbfb08debe5da7550115900ee2231a33b6268f64dd5cd95",
+      "tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:56:59Z",
+        "tsr_sha256": "2bffba519cfb472bf3adef5ae479931f107ed4b807d1ff2580ef3c9e76772ee9",
+        "serial_number_hex": "0xb97b9307778f53807c58afc0307f006a",
+        "digest_verified": true
+      },
+      "migration_kit_snippet_keys": [
+        "docker_compose_yml",
+        "env_file",
+        "migrate_sh",
+        "sentry_dsn"
+      ]
+    },
+    "clay": {
+      "ok": true,
+      "compiled_at_utc": "2026-12-07T22:57:33Z",
+      "target_name": "Clay",
+      "slug": "clay",
+      "adapter_kind": "clay",
+      "pricing_url": "https://www.clay.com/pricing",
+      "openapi_url": "",
+      "customer_domain": "clay.com",
+      "seat_count": 50,
+      "pricing_intel": {
+        "ok": true,
+        "source": "live_http_html_parser",
+        "final_url": "https://www.clay.com/pricing",
+        "annual_incumbent_usd": 1902.0,
+        "billing_unit": "per_org_monthly",
+        "tiers_count": 10,
+        "sampled_usd_rates": [
+          54.0,
+          60.0,
+          135.0,
+          150.0,
+          167.0,
+          180.0,
+          200.0,
+          261.0
+        ]
+      },
+      "hn_pain_signals_count": 0,
+      "hn_pain_signals": [],
+      "lstar_stats": {
+        "rounds": 1,
+        "states_learned": 4,
+        "w_set": [
+          [
+            "POST_V1_CLAY_INGEST"
+          ],
+          [
+            "GET_V1_HEALTH"
+          ]
+        ],
+        "w_method_sequences_checked": 48,
+        "counterexamples_resolved": [],
+        "oracle_stats": {
+          "resets": 105,
+          "steps": 355,
+          "cached_prefixes": 105
+        }
+      },
+      "differential_equivalence": {
+        "sequences_checked": 128,
+        "adversarial_mismatches": 0,
+        "equivalence_verified": true,
+        "fsm_sha256": "eff3dc70c415fa4fa3739900b78fb08b653243952ab782e664a7c25a269c6cf9"
+      },
+      "dd2vm_witness": {},
+      "bazaar_pd006_witness": {},
+      "economics": {
+        "annual_incumbent_usd": 1902.0,
+        "cleanroom_infra_cost_usd": 72.0,
+        "annual_gross_savings_usd": 1830.0,
+        "ironhand_takeover_fee_usd": 366.0,
+        "human_unplugger_perpetual_25pct_usd": 91.5,
+        "tco_collapse_pct": 96.21
+      },
+      "unplugger_bounty_agreement": {
+        "schema_version": "unplugger-bounty/1.0",
+        "status": "ACTIVE_OFFER_READY",
+        "created_at_utc": "2026-12-07T22:57:08Z",
+        "target_name": "Clay",
+        "customer_domain": "clay.com",
+        "annual_displaced_spend_usd": 1902.0,
+        "ironhand_annual_takeover_revenue_usd": 380.4,
+        "unplugger_recurring_bps": 2500,
+        "unplugger_share_bps": 2500,
+        "unplugger_annual_payout_usd": 95.1,
+        "ironhand_net_retained_usd": 285.3,
+        "upfront_base_salary_usd": 0.0,
+        "payout_condition": "SETTLED_EXTERNAL_WIRE_OR_CREEM_OR_USDC_ONLY",
+        "closer_email": "",
+        "signature": {
+          "sha256": "cc96568bc715e6bada339231d4789ff61b979b0611cf364beee2601c8c5aca10",
+          "hmac_sha256": "5335a517fa8c420f77bf163de5e44baaf895f3aba19016fee57da51cc5cced52",
+          "algorithm": "HMAC-SHA256+SHA256-JCS"
+        }
+      },
+      "bundle": {
+        "bundle_dir": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/clay",
+        "manifest_path": "/root/ainaive-work/iron_hand_apex/state/takeover_kits/clay/manifest.json",
+        "bundle_sha256": "76c280983bf8ad61e7e15d4ae2ec57f7bf2c5eef50506264099acbe84fba7a2f",
+        "default_port": 8127,
+        "files_count": 9,
+        "files": [
+          ".env.example",
+          "Dockerfile",
+          "cleanroom_adapter.py",
+          "cleanroom_fsm.py",
+          "common.py",
+          "docker-compose.yml",
+          "manifest.json",
+          "migrate.sh",
+          "unplugger_bounty_agreement.json"
+        ]
+      },
+      "wire_parity_verification": {
+        "ok": true,
+        "adapter_kind": "clay",
+        "checks_passed": 4,
+        "checks_total": 4,
+        "checks": [
+          {
+            "check": "GET /health",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "POST /v1/enrich (SSRF internal domain rejected)",
+            "status": 400,
+            "passed": true
+          },
+          {
+            "check": "GET /v1/enrichments",
+            "status": 200,
+            "passed": true
+          },
+          {
+            "check": "GET /metrics (Prometheus)",
+            "status": 200,
+            "passed": true
+          }
+        ],
+        "verified_at_utc": "2026-12-07T22:57:09Z"
+      },
+      "customer_domain_enrichment": {
+        "ok": true,
+        "schema_version": "ironhand-clay-waterfall/1.0",
+        "enriched_at_utc": "2026-12-07T22:57:33Z",
+        "domain": "clay.com",
+        "organization_name": "Clay",
+        "website_url": "https://clay.com",
+        "location": null,
+        "public_contact_email": null,
+        "mx_deliverable": true,
+        "mail_provider": "Google Workspace",
+        "dns_posture": {
+          "source": "cloudflare-dns.com",
+          "mx_deliverable": true,
+          "mx_hosts": [
+            "alt1.aspmx.l.google.com",
+            "alt2.aspmx.l.google.com",
+            "alt3.aspmx.l.google.com",
+            "alt4.aspmx.l.google.com",
+            "aspmx.l.google.com"
+          ],
+          "mail_provider": "Google Workspace",
+          "spf_present": true,
+          "spf_record": "v=spf1 include:_spf.google.com include:_spf.salesforce.com ~all",
+          "dmarc_present": true,
+          "dmarc_record": "v=DMARC1; p=quarantine; pct=25; rua=mailto:qzf9tud5dj@rua.powerdmarc.com; ruf=mailto:qzf9tud5dj@ruf.powerdmarc.com;",
+          "a_records": [
+            "3.170.42.116",
+            "3.170.42.21",
+            "3.170.42.119",
+            "3.170.42.36"
+          ]
+        },
+        "rdap": {
+          "ok": true,
+          "http_status": 200,
+          "registrar": "Squarespace Domains II LLC",
+          "registrant_org": null,
+          "registered_at": "1992-11-13T05:00:00Z",
+          "expires_at": "2029-11-12T05:00:00Z",
+          "nameservers": [
+            "ns-1398.awsdns-46.org",
+            "ns-1996.awsdns-57.co.uk",
+            "ns-245.awsdns-30.com",
+            "ns-906.awsdns-49.net"
+          ],
+          "domain_status": [
+            "client delete prohibited",
+            "client transfer prohibited"
+          ]
+        },
+        "github": {
+          "ok": true,
+          "org_login": "clay",
+          "display_name": "Clay",
+          "blog": null,
+          "location": null,
+          "public_email": null,
+          "public_repos": 37,
+          "followers": 16,
+          "top_languages": [
+            "JavaScript"
+          ],
+          "verified_commit_contacts": []
+        },
+        "hn_mentions_count": 5,
+        "hn_mentions": [
+          {
+            "object_id": "50143643",
+            "title": "Why Clay Has an AI Writing Policy",
+            "points": 2,
+            "num_comments": 2,
+            "hn_url": "https://news.ycombinator.com/item?id=50143643",
+            "created_at": "2026-10-18T18:05:41Z"
+          },
+          {
+            "object_id": "49626099",
+            "title": "Clay raises $115M Series D",
+            "points": 2,
+            "num_comments": 1,
+            "hn_url": "https://news.ycombinator.com/item?id=49626099",
+            "created_at": "2026-09-09T13:20:01Z"
+          },
+          {
+            "object_id": "47365845",
+            "title": "Clay Internal Pricing Memo",
+            "points": 1,
+            "num_comments": 0,
+            "hn_url": "https://news.ycombinator.com/item?id=47365845",
+            "created_at": "2026-03-13T15:33:27Z"
+          },
+          {
+            "object_id": "46752457",
+            "title": "Replaced Clay.com with Claude Code Agent",
+            "points": 4,
+            "num_comments": 2,
+            "hn_url": "https://news.ycombinator.com/item?id=46752457",
+            "created_at": "2026-01-25T09:53:33Z"
+          },
+          {
+            "object_id": "45493974",
+            "title": "Show HN: Open-Source Clay.com Alternative",
+            "points": 2,
+            "num_comments": 2,
+            "hn_url": "https://news.ycombinator.com/item?id=45493974",
+            "created_at": "2025-10-06T17:42:01Z"
+          }
+        ],
+        "bazaar_witness": {
+          "invoked": true,
+          "ok": false,
+          "card_id": "bazaar_people_verified_outreach_v2",
+          "error": "The read operation timed out"
+        },
+        "verified_sources": [
+          "doh:cloudflare-dns.com",
+          "rdap.org",
+          "api.github.com",
+          "hn.algolia.com"
+        ],
+        "cost_comparison": {
+          "exact_math_basis": "fractions.Fraction",
+          "incumbent_usd_per_row": null,
+          "cleanroom_usd_per_row": 0.0,
+          "cleanroom_usd_per_row_exact": "0/1",
+          "savings_usd_per_row": null,
+          "cost_collapse_pct": null,
+          "annual_enrichment_rows": null,
+          "annual_incumbent_usd": null,
+          "annual_cleanroom_usd": null,
+          "annual_savings_usd": null
+        },
+        "verification_sha256": "8a8e0e99e075355fe64d24b477500788eefbe48c46467cae8969c47eb1bbd578"
+      },
+      "distillation_digest_sha256": "620c998f5cc68fb0f30519fb6f57ab06d0bc2b0490edff18d0cb4f7cc3491162",
+      "distillation_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:57:08Z",
+        "tsr_sha256": "81459fba573eaa54df0117ac666c9e5a707a3495f688b27bca7a70979dcf4b21",
+        "serial_number_hex": "0xcea04a3a2ab7d7457a1ba9ce0812c40",
+        "digest_verified": true
+      },
+      "bundle_tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:57:10Z",
+        "tsr_sha256": "073200923c769e393768e21d2a0ce1e085f7a24362129b1ba5d3874dae8780d1",
+        "serial_number_hex": "0xb8a23943af54c49db68ceea986ae31b0",
+        "digest_verified": true
+      },
+      "digest_sha256": "7916300d494d8e122a86b093979335f358b7e1060185140df478c13eb36ea2f2",
+      "tsa_receipt": {
+        "ok": true,
+        "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+        "tsa_provider": "digicert.com",
+        "gen_time_utc": "2026-12-07T22:57:10Z",
+        "tsr_sha256": "073200923c769e393768e21d2a0ce1e085f7a24362129b1ba5d3874dae8780d1",
+        "serial_number_hex": "0xb8a23943af54c49db68ceea986ae31b0",
+        "digest_verified": true
+      },
+      "migration_kit_snippet_keys": [
+        "docker_compose_yml",
+        "env_file",
+        "migrate_sh"
+      ]
+    }
+  },
+  "summary_digest_sha256": "6dd5cbbab03ba7837345956ba9bc90b7317380d32fc96e98abc5033f3f412d38",
+  "tsa_receipt": {
+    "ok": true,
+    "source": "bazaar:multi_tsa_rfc3161_failover_molecule",
+    "tsa_provider": "digicert.com",
+    "gen_time_utc": "2026-12-07T22:57:33Z",
+    "tsr_sha256": "bddf78ead9418db2aaced83159493f6b31bf1d44a4c8a6d774333e23f557f0b1",
+    "serial_number_hex": "0xfe2eea3090d12fdd38b7300a1a540595",
+    "digest_verified": true
+  }
+}

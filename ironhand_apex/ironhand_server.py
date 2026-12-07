@@ -16,22 +16,31 @@ import threading
 from typing import Any, Dict, List, Optional
 from urllib.parse import parse_qs, urlsplit
 
+from .a2h_portal import dispatch_portal_route, handle_arb_live
 from .common import TG008_CSS, sha256_jcs, sign_hmac_jcs, utc_now_iso
 from .contingency_hunter import build_sealed_contingency_dossier, scan_live_contingency_prey
 from .human_compiler_pope import A2HTaskLedger, dispatch_human_challenge_external
 from .physical_arb_splitter import compile_partitioned_arb_dag
 from .whale_protocol_parasite import (
+    compile_live_takeover_kit,
     create_unplugger_bounty_contract,
     distill_live_target,
     synthesize_cleanroom_takeover,
 )
 
+IRONHAND_VERSION = "1.1.0"
 MCP_PROTOCOL_VERSION = "2025-03-26"
 
 CREEM_HIGH_TICKET_OFFERS: Dict[str, str] = {
-    "whale_unplugger_takeover": "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9",
-    "contingency_enterprise_pack": "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn",
-    "cleanroom_migration_growth": "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh",
+    "whale_unplugger_takeover": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt",
+    "contingency_audit_deposit": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+    "enterprise_pope_license": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r",
+}
+
+BAZAAR_X402_MCP_REMOTES: Dict[str, str] = {
+    "ironhand_protocol_parasite_distiller_v1": "https://bazaar.fastmesh.dev/x402/cards/ironhand_protocol_parasite_distiller_v1/mcp",
+    "orchestrate_anyhuman_pope_compiler_v1": "https://bazaar.fastmesh.dev/x402/cards/orchestrate_anyhuman_pope_compiler_v1/mcp",
+    "ironhand_contingency_z3_auditor_v1": "https://bazaar.fastmesh.dev/x402/cards/ironhand_contingency_z3_auditor_v1/mcp",
 }
 
 MCP_TOOLS_CATALOG: List[Dict[str, Any]] = [
@@ -52,12 +61,14 @@ MCP_TOOLS_CATALOG: List[Dict[str, Any]] = [
     },
     {
         "name": "ironhand_contingency_hunt",
-        "description": "Scan live USASpending/HN/Sec232 contingency recovery prey & solve Z3 optimal IC/IR split.",
+        "description": "Scan live USASpending + SEC EDGAR XBRL + HN Algolia + Sec 232 contingency recovery prey & solve Z3 optimal IC/IR split.",
         "inputSchema": {
             "type": "object",
             "properties": {
                 "keyword": {"type": "string", "default": "software"},
                 "limit": {"type": "integer", "default": 4},
+                "include_sec_edgar": {"type": "boolean", "default": True},
+                "include_bazaar_oracles": {"type": "boolean", "default": True},
             },
         },
     },
@@ -100,6 +111,38 @@ MCP_TOOLS_CATALOG: List[Dict[str, Any]] = [
                 "sell_proceeds_usd": {"type": "number"},
             },
             "required": ["asset_name", "buy_venue", "sell_venue", "buy_cost_usd", "sell_proceeds_usd"],
+        },
+    },
+    {
+        "name": "ironhand_compile_takeover_kit",
+        "description": "Compile a complete runnable drop-in cleanroom takeover bundle (Datadog/Sentry/Clay/generic L* adapter, docker-compose, migrate.sh, 2,500-bps unplugger bounty, HTTP wire-parity check & RFC-3161 TSA seal).",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "target_name": {"type": "string"},
+                "pricing_url": {"type": "string"},
+                "openapi_url": {"type": "string"},
+                "customer_domain": {"type": "string"},
+                "seat_count": {"type": "integer", "default": 100},
+                "observed_annual_spend_usd": {"type": "number"},
+                "unplugger_bps": {"type": "integer", "default": 2500},
+                "closer_email": {"type": "string"},
+                "verify_wire_parity": {"type": "boolean", "default": True},
+                "enrich_customer_domain": {"type": "boolean", "default": False},
+            },
+            "required": ["target_name", "pricing_url"],
+        },
+    },
+    {
+        "name": "ironhand_live_arb_scan",
+        "description": "Scan live multi-venue GPU/cloud spot-vs-enterprise spreads (Bazaar GPU/Cloud oracles + Azure Retail + Vast.ai) and compile Z3-verified >=70% AI-margin physical-gate arbitrage DAGs.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "force_refresh": {"type": "boolean", "default": False},
+                "hours_per_block": {"type": "integer", "default": 720},
+                "human_budget_bps_cap": {"type": "integer", "default": 2400},
+            },
         },
     },
 ]
@@ -187,6 +230,8 @@ class IronHandCore:
             return scan_live_contingency_prey(
                 keyword=str(args.get("keyword") or "software"),
                 limit=int(args.get("limit") or 4),
+                include_sec_edgar=bool(args.get("include_sec_edgar", True)),
+                include_bazaar_oracles=bool(args.get("include_bazaar_oracles", True)),
             )
         if name == "ironhand_a2h_dispatch":
             task = self.ledger.create_task(
@@ -215,6 +260,30 @@ class IronHandCore:
                 sell_proceeds_usd=float(args["sell_proceeds_usd"]),
                 physical_gates=list(args.get("physical_gates") or []),
             )
+        if name == "ironhand_compile_takeover_kit":
+            return compile_live_takeover_kit(
+                target_name=str(args["target_name"]),
+                pricing_url=str(args["pricing_url"]),
+                openapi_url=str(args.get("openapi_url") or ""),
+                customer_domain=str(args.get("customer_domain") or ""),
+                seat_count=int(args.get("seat_count") or 100),
+                observed_annual_spend_usd=args.get("observed_annual_spend_usd"),
+                unplugger_bps=int(args.get("unplugger_bps") or 2500),
+                closer_email=str(args.get("closer_email") or ""),
+                takeover_host_url=self.public_url,
+                out_dir=self.state_dir / "takeover_kits",
+                verify_wire_parity=bool(args.get("verify_wire_parity", True)),
+                include_tsa=bool(args.get("include_tsa", True)),
+                enrich_customer_domain=bool(args.get("enrich_customer_domain", False)),
+                use_bazaar_enrichment=bool(args.get("use_bazaar_enrichment", False)),
+            )
+        if name == "ironhand_live_arb_scan":
+            return handle_arb_live(
+                self,
+                force_refresh=bool(args.get("force_refresh", False)),
+                hours_per_block=int(args.get("hours_per_block") or 720),
+                human_budget_bps_cap=int(args.get("human_budget_bps_cap") or 2400),
+            )
         return {"ok": False, "error": f"unknown_tool:{name}"}
 
 
@@ -231,21 +300,23 @@ def _render_tg008_portal(core: IronHandCore) -> str:
 <nav><div class="wrap">
   <a class="brand" href="/">IronHand Apex</a>
   <div>
+    <a href="/unpluggers">Unpluggers (25%)</a> &middot;
+    <a href="/pope">PoPE Portal</a> &middot;
+    <a href="/arb">Arb Board (&gt;=70%)</a> &middot;
     <a href="/llms.txt">llms.txt</a> &middot;
-    <a href="/skill.md">SKILL</a> &middot;
     <a href="/openapi.json">OpenAPI</a> &middot;
-    <a href="{html_lib.escape(CREEM_HIGH_TICKET_OFFERS['whale_unplugger_takeover'])}">Enterprise Checkout</a>
+    <a href="{html_lib.escape(CREEM_HIGH_TICKET_OFFERS['whale_unplugger_takeover'])}">Whale Takeover ($1,495)</a>
   </div>
 </div></nav>
 <main class="wrap">
   <section class="hero">
-    <span class="pill">DISTILL-ANYPROTOCOL x ORCHESTRATE-ANYHUMAN</span>
+    <span class="pill">DISTILL-ANYPROTOCOL x ORCHESTRATE-ANYHUMAN · v{IRONHAND_VERSION}</span>
     <h1>Unplug $20k-$500k/yr SaaS Monopolies &amp; Compile Reality</h1>
-    <p class="lead">Live Active Mealy L* + Chow W-Method protocol distillation, Z3 symbolic contingency allocation, and zero-base-salary Proof-of-Physical-Execution (PoPE) contractor clearing.</p>
+    <p class="lead">Live Active Mealy L* + Chow W-Method drop-in cleanroom takeover kits, multi-source USASpending/SEC/HN Z3 contingency recovery, and zero-base-salary Proof-of-Physical-Execution (PoPE) contractor clearing.</p>
     <div class="grid">
-      <div class="card"><h3>1. Whale Unplugger</h3><p>Live pricing cliff + Active L* protocol takeover + 25% perpetual recurring human unplugger split.</p></div>
-      <div class="card"><h3>2. 25%-40% Contingency</h3><p>Zero upfront fee over live USASpending / HN bill-shock / Sec 232 drawback dossiers sealed via DigiCert RFC-3161.</p></div>
-      <div class="card"><h3>3. Physical-Gate Arbitrage</h3><p>Disjoint blind custody human legs + PoPE kinematics/GS1/receipt math locking &gt;=70% AI net spread.</p></div>
+      <div class="card"><h3>1. Whale Unplugger</h3><p>Live pricing cliff + wire-compatible Datadog/Sentry/Clay cleanroom bundles + 25% perpetual recurring human unplugger split. <a href="/unpluggers">Open Bounty Board</a> &middot; <a href="{html_lib.escape(CREEM_HIGH_TICKET_OFFERS['whale_unplugger_takeover'])}">Checkout ($1,495)</a></p></div>
+      <div class="card"><h3>2. 25%-40% Contingency</h3><p>Zero upfront fee over live USASpending / SEC EDGAR XBRL / HN bill-shock / Sec 232 drawback dossiers sealed via DigiCert RFC-3161. <a href="{html_lib.escape(CREEM_HIGH_TICKET_OFFERS['contingency_audit_deposit'])}">Audit Deposit ($495)</a></p></div>
+      <div class="card"><h3>3. Physical-Gate Arbitrage &amp; PoPE</h3><p>Disjoint blind custody human legs + PoPE kinematics/GS1/receipt math locking &gt;=70% AI net spread. <a href="/arb">Live Arb Board</a> &middot; <a href="/pope">PoPE Verify</a> &middot; <a href="{html_lib.escape(CREEM_HIGH_TICKET_OFFERS['enterprise_pope_license'])}">Enterprise PoPE ($1,995)</a></p></div>
     </div>
   </section>
   <section>
@@ -316,53 +387,89 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
         def do_GET(self) -> None:
             parsed = urlsplit(self.path)
             path = parsed.path.rstrip("/") or "/"
+            portal_resp = dispatch_portal_route(core, "GET", path, parsed.query, None)
+            if portal_resp is not None:
+                code, raw_body, ctype = portal_resp
+                self._send(code, raw_body, ctype)
+                return
             if path == "/":
                 self._send(200, _render_tg008_portal(core).encode("utf-8"), "text/html; charset=utf-8")
                 return
             if path in ("/health", "/v1/health"):
-                self._send_json(200, {"status": "healthy", "service": "ironhand-apex", "version": "1.0.0", "utc": utc_now_iso()})
+                self._send_json(200, {"status": "healthy", "service": "ironhand-apex", "version": IRONHAND_VERSION, "utc": utc_now_iso()})
                 return
             if path == "/llms.txt":
                 txt = (
-                    "# IronHand Apex\n"
-                    "> Protocol Parasite & Orchestrate-AnyHuman Civilization Compiler.\n"
+                    f"# IronHand Apex v{IRONHAND_VERSION}\n"
+                    "> Protocol Parasite, Multi-Source Contingency Striker & Orchestrate-AnyHuman Civilization Compiler.\n"
                     f"- Streamable HTTP MCP: {core.public_url}/mcp\n"
                     f"- OpenAPI: {core.public_url}/openapi.json\n"
-                    f"- Whale Unplugger Checkout: {CREEM_HIGH_TICKET_OFFERS['whale_unplugger_takeover']}\n"
+                    f"- Human Unpluggers Portal (25% Perpetual): {core.public_url}/unpluggers\n"
+                    f"- PoPE Verification Portal: {core.public_url}/pope\n"
+                    f"- Live Arbitrage Board (>=70% AI Spread): {core.public_url}/arb\n"
+                    f"- Whale Unplugger Checkout ($1,495): {CREEM_HIGH_TICKET_OFFERS['whale_unplugger_takeover']}\n"
+                    f"- Contingency Audit Deposit ($495): {CREEM_HIGH_TICKET_OFFERS['contingency_audit_deposit']}\n"
+                    f"- Enterprise PoPE License ($1,995): {CREEM_HIGH_TICKET_OFFERS['enterprise_pope_license']}\n"
+                    f"- Bazaar x402 Protocol Distiller ($0.25): {BAZAAR_X402_MCP_REMOTES['ironhand_protocol_parasite_distiller_v1']}\n"
+                    f"- Bazaar x402 PoPE Compiler ($0.20): {BAZAAR_X402_MCP_REMOTES['orchestrate_anyhuman_pope_compiler_v1']}\n"
+                    f"- Bazaar x402 Contingency Z3 Auditor ($0.30): {BAZAAR_X402_MCP_REMOTES['ironhand_contingency_z3_auditor_v1']}\n"
                 )
                 self._send(200, txt.encode("utf-8"), "text/plain; charset=utf-8")
                 return
             if path in ("/skill.md", "/SKILL.md"):
                 txt = (
-                    "---\nname: ironhand-apex\ndescription: Cleanroom protocol distillation, $20k-$500k/yr SaaS whale unplugging, "
-                    "25%-40% contingency hunting, and PoPE human outcome clearing.\n---\n"
+                    "---\nname: ironhand-apex\ndescription: Cleanroom protocol distillation, drop-in takeover kit synthesis, "
+                    "$20k-$500k/yr SaaS whale unplugging, 25%-40% contingency hunting, and PoPE human outcome clearing.\n---\n"
                     f"Connect Streamable HTTP MCP at {core.public_url}/mcp.\n"
+                    f"Interactive Portals: {core.public_url}/unpluggers | {core.public_url}/pope | {core.public_url}/arb\n"
                 )
                 self._send(200, txt.encode("utf-8"), "text/markdown; charset=utf-8")
                 return
             if path == "/.well-known/agent-card.json":
                 self._send_json(200, {
                     "name": "IronHand Apex",
+                    "version": IRONHAND_VERSION,
                     "url": core.public_url,
                     "mcp_endpoint": f"{core.public_url}/mcp",
                     "protocol_version": MCP_PROTOCOL_VERSION,
+                    "portals": {
+                        "unpluggers": f"{core.public_url}/unpluggers",
+                        "pope": f"{core.public_url}/pope",
+                        "arb": f"{core.public_url}/arb",
+                    },
+                    "creem_checkouts": CREEM_HIGH_TICKET_OFFERS,
+                    "bazaar_x402_remotes": BAZAAR_X402_MCP_REMOTES,
                     "capabilities": [t["name"] for t in MCP_TOOLS_CATALOG],
                 })
                 return
             if path == "/openapi.json":
                 self._send_json(200, {
                     "openapi": "3.1.0",
-                    "info": {"title": "IronHand Apex API", "version": "1.0.0"},
+                    "info": {"title": "IronHand Apex API", "version": IRONHAND_VERSION},
                     "paths": {
+                        "/unpluggers": {"get": {"operationId": "renderUnpluggersPortal"}},
+                        "/pope": {"get": {"operationId": "renderPopePortal"}},
+                        "/arb": {"get": {"operationId": "renderArbBoard"}},
                         "/v1/distill": {"post": {"operationId": "distillProtocol"}},
+                        "/v1/takeover/kit": {"post": {"operationId": "compileTakeoverKit"}},
                         "/v1/whale/unplug": {"post": {"operationId": "createUnpluggerContract"}},
                         "/v1/contingency/dossier": {"post": {"operationId": "buildContingencyDossier"}},
-                        "/v1/a2h/tasks": {"post": {"operationId": "createA2HTask"}},
+                        "/v1/a2h/bids": {
+                            "get": {"operationId": "listReverseVcgBids"},
+                            "post": {"operationId": "submitReverseVcgBid"},
+                        },
+                        "/v1/a2h/tasks": {
+                            "get": {"operationId": "listA2HTasks"},
+                            "post": {"operationId": "createA2HTask"},
+                        },
                         "/v1/a2h/tasks/{id}/submit": {"post": {"operationId": "submitPoPE"}},
+                        "/v1/arb/live": {"get": {"operationId": "scanLiveArbitrage"}},
                         "/v1/arb/compile": {"post": {"operationId": "compilePartitionedArb"}},
                         "/pre": {"post": {"operationId": "preHook"}},
                         "/post": {"post": {"operationId": "postHook"}},
                         "/access": {"post": {"operationId": "accessHook"}},
+                        "/submit": {"post": {"operationId": "submitA2HChallenge"}},
+                        "/approve": {"post": {"operationId": "approvePoPEProof"}},
                     },
                 })
                 return
@@ -388,7 +495,8 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
             self._send_json(404, {"ok": False, "error": "not_found"})
 
         def do_POST(self) -> None:
-            path = urlsplit(self.path).path.rstrip("/") or "/"
+            parsed = urlsplit(self.path)
+            path = parsed.path.rstrip("/") or "/"
             try:
                 body = self._read_json()
             except Exception as exc:
@@ -396,6 +504,12 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
                 return
 
             try:
+                portal_resp = dispatch_portal_route(core, "POST", path, parsed.query, body)
+                if portal_resp is not None:
+                    code, raw_body, ctype = portal_resp
+                    self._send(code, raw_body, ctype)
+                    return
+
                 if path == "/mcp":
                     method = str(body.get("method") or "")
                     req_id = body.get("id")
@@ -404,7 +518,7 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
                         res = {
                             "protocolVersion": MCP_PROTOCOL_VERSION,
                             "capabilities": {"tools": {}},
-                            "serverInfo": {"name": "ironhand-apex", "version": "1.0.0"},
+                            "serverInfo": {"name": "ironhand-apex", "version": IRONHAND_VERSION},
                         }
                     elif method == "tools/list":
                         res = {"tools": MCP_TOOLS_CATALOG}
@@ -440,6 +554,12 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
                     out = core.execute_mcp_tool("ironhand_distill_protocol", body)
                     self._send_json(200 if out.get("ok") else 422, out)
                     return
+                if path == "/v1/takeover/kit":
+                    out = core.execute_mcp_tool("ironhand_compile_takeover_kit", body)
+                    if out.get("ok"):
+                        out["creem_checkout_url"] = CREEM_HIGH_TICKET_OFFERS["whale_unplugger_takeover"]
+                    self._send_json(200 if out.get("ok") else 422, out)
+                    return
                 if path == "/v1/whale/unplug":
                     c = create_unplugger_bounty_contract(
                         target_name=str(body["target_name"]),
@@ -453,7 +573,14 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
                     return
                 if path == "/v1/contingency/dossier":
                     if body.get("scan_only"):
-                        out = scan_live_contingency_prey(keyword=str(body.get("keyword") or "software"), limit=int(body.get("limit") or 4))
+                        out = scan_live_contingency_prey(
+                            keyword=str(body.get("keyword") or "software"),
+                            limit=int(body.get("limit") or 4),
+                            agencies=body.get("agencies"),
+                            naics_codes=body.get("naics_codes"),
+                            include_sec_edgar=bool(body.get("include_sec_edgar", True)),
+                            include_bazaar_oracles=bool(body.get("include_bazaar_oracles", True)),
+                        )
                     else:
                         out = build_sealed_contingency_dossier(
                             dict(body.get("prey_item") or body),
@@ -461,11 +588,19 @@ def make_handler(core: IronHandCore) -> type[BaseHTTPRequestHandler]:
                             human_closer_bps=int(body.get("human_closer_bps") or 1500),
                             evidence_dir=core.state_dir / "evidence",
                         )
+                        if out.get("ok"):
+                            out["creem_checkout_url"] = CREEM_HIGH_TICKET_OFFERS["contingency_audit_deposit"]
                     self._send_json(200 if out.get("ok") else 422, out)
                     return
-                if path == "/v1/a2h/tasks":
+                if path in ("/v1/a2h/tasks", "/submit"):
                     out = core.execute_mcp_tool("ironhand_a2h_dispatch", body)
                     self._send_json(201, out)
+                    return
+                if path == "/approve":
+                    tid = str(body.get("task_id") or "")
+                    sub = dict(body.get("submission") or body)
+                    out = core.ledger.submit_and_verify(tid, sub, stamp_tsa=bool(body.get("stamp_tsa")))
+                    self._send_json(200 if out.get("ok") else 422, out)
                     return
                 if path.startswith("/v1/a2h/tasks/") and path.endswith("/submit"):
                     tid = path.split("/")[4]

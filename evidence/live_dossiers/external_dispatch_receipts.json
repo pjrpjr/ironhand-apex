@@ -1,0 +1,42 @@
+{
+  "ok": true,
+  "dispatched_at_utc": "2026-12-07T23:05:20Z",
+  "public_gist": {
+    "ok": true,
+    "gist_id": "23cd35d2f4bebde8dc997b8b47719cf9",
+    "html_url": "https://gist.github.com/pjrpjr/23cd35d2f4bebde8dc997b8b47719cf9",
+    "http_verified_status": 200,
+    "files": [
+      "ironhand_apex_dossiers_manifest.json",
+      "ironhand_apex_recovery_benchmark_dossier.md"
+    ]
+  },
+  "compliant_email_verification": {
+    "ok": true,
+    "channel": "bazaar_people_verified_outreach_v2",
+    "bazaar_run_id": "r_17c6d5914be0",
+    "target_domain": "confluent.io",
+    "to_email": "register-anything-pjrpjr@agentmail.to",
+    "subject": "[IronHand Apex RFC-3161 Dossier] CONFLUENT, INC. (SEC_CIK0001699838) — Live Verification",
+    "rfc_message_id": "<010001a252c12afd-3de5f323-733e-4fa0-afa8-d4f6c4695679-000000@email.amazonses.com>",
+    "delivered_at_utc": "2026-12-07T23:05:20.825Z",
+    "inbox_verified": true,
+    "policy_reason": "verified_owned_monitored_domain"
+  },
+  "cash_mouth_sync": {
+    "new_contracts_created": 5,
+    "total_ledger_contracts_verified": 14,
+    "contract_ids": [
+      "esc_7375044e38f5731f",
+      "esc_0984c2dac8a8ece4",
+      "esc_66fc968699884a00",
+      "esc_7f50187468e1fadd",
+      "esc_7b6b2133b2610609"
+    ]
+  },
+  "creem_live_checkout_urls": {
+    "whale_unplugger_takeover": "https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt",
+    "contingency_audit_deposit": "https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9",
+    "enterprise_pope_license": "https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r"
+  }
+}

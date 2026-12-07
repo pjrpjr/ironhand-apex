@@ -1,10 +1,21 @@
-# IronHand Apex
-> Clean-room SaaS protocol distillation (Active Mealy L* + Chow W-Method), Symbolic Z3 predator allocation, Proof-of-Physical-Execution (PoPE) human actuator orchestration, and partitioned physical-gate arbitrage DAG.
+# IronHand Apex v1.1.0
+> Clean-room SaaS protocol distillation (Active Mealy L* + Chow W-Method + runnable Datadog/Sentry/Clay drop-in takeover kits), multi-source USASpending/SEC EDGAR/HN Symbolic Z3 contingency allocation, Proof-of-Physical-Execution (PoPE) human actuator orchestration, and multi-venue partitioned physical-gate arbitrage DAG.
 
 - Repository: https://github.com/pjrpjr/ironhand-apex
 - Web Portal: https://pjrpjr.github.io/ironhand-apex/
+- Public Sealed Case Dossiers: https://pjrpjr.github.io/ironhand-apex/cases/
+- Public Benchmark Gist: https://gist.github.com/pjrpjr/23cd35d2f4bebde8dc997b8b47719cf9
+- Glama MCP Server Listing: https://glama.ai/mcp/servers/pjrpjr/ironhand-apex
+- Official MCP Registry: io.github.pjrpjr/ironhand-apex
 - Live Service: https://ironhand-apex.onrender.com
 - Streamable HTTP MCP: https://ironhand-apex.onrender.com/mcp
 - Health Probe: https://ironhand-apex.onrender.com/health
-- OpenAPI / Hook Drop-In: POST /pre, POST /post, POST /access, POST /submit, POST /approve
+- Interactive Portals: GET /unpluggers, GET /pope, GET /arb
+- REST / Hook Drop-In: POST /v1/takeover/kit, POST /v1/distill, POST /v1/contingency/dossier, GET/POST /v1/a2h/bids, GET /v1/arb/live, POST /pre, POST /post, POST /access, POST /submit, POST /approve
+- Causal Bazaar x402 Protocol Distiller ($0.25): https://bazaar.fastmesh.dev/x402/cards/ironhand_protocol_parasite_distiller_v1/mcp
+- Causal Bazaar x402 PoPE Compiler ($0.20): https://bazaar.fastmesh.dev/x402/cards/orchestrate_anyhuman_pope_compiler_v1/mcp
+- Causal Bazaar x402 Contingency Z3 Auditor ($0.30): https://bazaar.fastmesh.dev/x402/cards/ironhand_contingency_z3_auditor_v1/mcp
+- Creem Whale Unplugger Takeover ($1,495): https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt
+- Creem Contingency Audit Deposit ($495): https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9
+- Creem Enterprise PoPE License ($1,995): https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r
 - License: MIT

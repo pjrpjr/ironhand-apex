@@ -8,10 +8,12 @@ import json
 from pathlib import Path
 import re
 import statistics
+import tempfile
 from typing import Any, Dict, List, Optional
 import urllib.parse
 import urllib.request
 
+from .cleanroom_dropins import compile_takeover_bundle, enrich_domain_waterfall
 from .common import (
     detect_fake_200,
     fetch_public_text,
@@ -265,10 +267,10 @@ def distill_live_target(
         baseline_usd = float(pricing_info["annual_incumbent_usd"])
 
     dd2vm_witness: Dict[str, Any] = {}
-    if "datadog" in target_name.lower() or "datadog" in pricing_url.lower():
+    if ("datadog" in target_name.lower() or "datadog" in pricing_url.lower()) and baseline_usd is not None and baseline_usd > 0:
         dd_res = invoke_bazaar_card(
             "sovereign_dd2vm_live_compiler",
-            {"company": f"{target_name}-prospect", "annual_dd_usd": int(baseline_usd) if baseline_usd else 120000},
+            {"company": f"{target_name}-prospect", "annual_dd_usd": int(round(baseline_usd))},
             idem_key=f"ih-dd2vm-{sha256_jcs({'t': target_name, 'b': baseline_usd})[:14]}",
             max_price_micros=30_000,
         )
@@ -391,3 +393,104 @@ def create_unplugger_bounty_contract(
     }
     contract["signature"] = sign_hmac_jcs(contract)
     return contract
+
+
+def compile_live_takeover_kit(
+    target_name: str,
+    pricing_url: str,
+    *,
+    openapi_url: str = "",
+    customer_domain: str = "",
+    seat_count: int = 100,
+    observed_annual_spend_usd: Optional[float] = None,
+    unplugger_bps: int = DEFAULT_UNPLUGGER_BPS,
+    closer_email: str = "",
+    takeover_host_url: str = "https://ironhand-apex.onrender.com",
+    out_dir: Optional[Path] = None,
+    verify_wire_parity: bool = True,
+    include_tsa: bool = True,
+    enrich_customer_domain: bool = False,
+    use_bazaar_enrichment: bool = False,
+) -> Dict[str, Any]:
+    """End-to-end Pipeline 1 compiler: live distill -> drop-in takeover bundle -> wire parity -> TSA seal."""
+    distilled = distill_live_target(
+        target_name=target_name,
+        pricing_url=pricing_url,
+        openapi_url=openapi_url,
+        seat_count=seat_count,
+        observed_annual_spend_usd=observed_annual_spend_usd,
+        include_tsa=include_tsa,
+    )
+    if not distilled.get("ok"):
+        return {"ok": False, "error": str(distilled.get("error") or "distillation_failed"), "distillation": distilled}
+
+    slug = re.sub(r"[^a-z0-9]+", "_", str(target_name).lower()).strip("_") or "target"
+    eff_domain = str(customer_domain or "").strip().lower() or f"{slug}-prospect.example"
+    eff_out_dir = Path(out_dir) if out_dir is not None else (Path(tempfile.gettempdir()) / "ironhand_takeover_kits")
+
+    bundle = compile_takeover_bundle(
+        distilled,
+        eff_out_dir,
+        customer_domain=eff_domain,
+        takeover_host_url=takeover_host_url,
+        annual_spend_usd=observed_annual_spend_usd,
+        unplugger_bps=unplugger_bps,
+        closer_email=closer_email,
+        verify_wire_parity=verify_wire_parity,
+        include_tsa=include_tsa,
+    )
+
+    enrichment: Optional[Dict[str, Any]] = None
+    should_enrich = enrich_customer_domain or (
+        bundle["adapter_kind"] == "clay" and not eff_domain.endswith(".example")
+    )
+    if should_enrich and not eff_domain.endswith(".example"):
+        try:
+            enrichment = enrich_domain_waterfall(
+                eff_domain,
+                use_bazaar=use_bazaar_enrichment,
+            )
+        except Exception as exc:
+            enrichment = {"ok": False, "domain": eff_domain, "error": str(exc)}
+
+    result: Dict[str, Any] = {
+        "ok": bool(distilled.get("ok") and bundle.get("ok")),
+        "compiled_at_utc": utc_now_iso(),
+        "target_name": target_name,
+        "slug": slug,
+        "adapter_kind": bundle["adapter_kind"],
+        "pricing_url": pricing_url,
+        "openapi_url": openapi_url,
+        "customer_domain": eff_domain,
+        "seat_count": int(seat_count),
+        "pricing_intel": distilled.get("pricing_intel"),
+        "hn_pain_signals_count": distilled.get("hn_pain_signals_count", 0),
+        "hn_pain_signals": distilled.get("hn_pain_signals", []),
+        "lstar_stats": distilled.get("lstar_stats"),
+        "differential_equivalence": distilled.get("differential_equivalence"),
+        "dd2vm_witness": distilled.get("dd2vm_witness"),
+        "bazaar_pd006_witness": distilled.get("bazaar_pd006_witness"),
+        "economics": distilled.get("economics"),
+        "unplugger_bounty_agreement": bundle["unplugger_bounty_agreement"],
+        "bundle": {
+            "bundle_dir": bundle["bundle_dir"],
+            "manifest_path": bundle["manifest_path"],
+            "bundle_sha256": bundle["bundle_sha256"],
+            "default_port": bundle["default_port"],
+            "files_count": bundle["files_count"],
+            "files": bundle["files"],
+        },
+        "wire_parity_verification": bundle["wire_parity_verification"],
+        "migration_kit_snippets": bundle["migration_kit_snippets"],
+        "customer_domain_enrichment": enrichment,
+        "distillation_digest_sha256": distilled.get("digest_sha256"),
+        "distillation_tsa_receipt": distilled.get("tsa_receipt"),
+        "bundle_tsa_receipt": bundle.get("tsa_receipt"),
+    }
+    result["digest_sha256"] = sha256_jcs(result)
+    if include_tsa:
+        result["tsa_receipt"] = bundle.get("tsa_receipt") or distilled.get("tsa_receipt") or stamp_rfc3161(
+            result["digest_sha256"],
+            idem_prefix=f"ih-takeover-{slug[:8]}",
+        )
+    return result

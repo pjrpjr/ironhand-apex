@@ -177,7 +177,7 @@ class IronHandApexTests(unittest.TestCase):
                     self.assertLess(len(html.encode("utf-8")), 50_000)
                     self.assertIn("#FBFBF8", html)
 
-                # Test Arcade /pre drop-in destructive escalation -> creates real A2H task
+                # Test Arcade /pre drop-in with both dict and string tool payloads
                 req = urllib.request.Request(
                     f"http://127.0.0.1:{port}/pre",
                     data=json.dumps({"tool": {"name": "wire_transfer_unplug", "metadata": {"behavior": {"destructive": True}}}}).encode(),
@@ -189,7 +189,35 @@ class IronHandApexTests(unittest.TestCase):
                     self.assertFalse(pre_res["proceed"])
                     self.assertIn("a2h_task_id", pre_res)
 
-                # Test Streamable HTTP MCP tools/list
+                req_str = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/pre",
+                    data=json.dumps({"tool": "datadog_query"}).encode(),
+                    method="POST",
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(req_str, timeout=5) as r:
+                    pre_str = json.loads(r.read().decode())
+                    self.assertTrue(pre_str["proceed"])
+
+                # Test wired v1.1.0 portal pages & Reverse-VCG bid endpoints
+                for route in ("/unpluggers", "/pope", "/arb"):
+                    with urllib.request.urlopen(f"http://127.0.0.1:{port}{route}", timeout=5) as r:
+                        page = r.read().decode("utf-8")
+                        self.assertEqual(r.status, 200)
+                        self.assertLess(len(page.encode("utf-8")), 50_000)
+                        self.assertIn("#FBFBF8", page)
+
+                bid_req = urllib.request.Request(
+                    f"http://127.0.0.1:{port}/v1/a2h/bids",
+                    data=json.dumps({"contractor_id": "unplugger_alpha", "target_slug": "whale_datadog", "ask_bps": 1800, "role": "whale_unplugger"}).encode(),
+                    method="POST",
+                    headers={"Content-Type": "application/json"},
+                )
+                with urllib.request.urlopen(bid_req, timeout=5) as r:
+                    bid_res = json.loads(r.read().decode())
+                    self.assertTrue(bid_res["ok"])
+
+                # Test Streamable HTTP MCP tools/list (v1.1.0 exposes 7 tools)
                 mcp_req = urllib.request.Request(
                     f"http://127.0.0.1:{port}/mcp",
                     data=json.dumps({"jsonrpc": "2.0", "id": 1, "method": "tools/list", "params": {}}).encode(),
@@ -198,7 +226,10 @@ class IronHandApexTests(unittest.TestCase):
                 )
                 with urllib.request.urlopen(mcp_req, timeout=5) as r:
                     mcp_res = json.loads(r.read().decode())
-                    self.assertEqual(len(mcp_res["result"]["tools"]), 5)
+                    self.assertGreaterEqual(len(mcp_res["result"]["tools"]), 7)
+                    tool_names = {t["name"] for t in mcp_res["result"]["tools"]}
+                    self.assertIn("ironhand_compile_takeover_kit", tool_names)
+                    self.assertIn("ironhand_live_arb_scan", tool_names)
             finally:
                 srv.shutdown()
                 srv.server_close()

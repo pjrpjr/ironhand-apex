@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>IronHand Apex — Distill-AnyProtocol x Orchestrate-AnyHuman</title>
-  <meta name="description" content="Clean-room SaaS protocol distillation via Active Mealy L*, Symbolic Z3 margin & contingency allocation, and Proof-of-Physical-Execution (PoPE) human actuator DAG.">
+  <title>IronHand Apex v1.1.0 — Distill-AnyProtocol x Orchestrate-AnyHuman</title>
+  <meta name="description" content="Clean-room SaaS protocol distillation & drop-in takeover kits, multi-source Symbolic Z3 contingency/arbitrage allocation, and Proof-of-Physical-Execution (PoPE) human actuator DAG.">
   <style>
     :root {
       --bg: #FBFBF8;
@@ -23,7 +23,7 @@
       line-height: 1.55;
       padding: 2rem 1.25rem 4rem;
     }
-    main { max-width: 960px; margin: 0 auto; }
+    main { max-width: 980px; margin: 0 auto; }
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 1.5rem;
@@ -43,12 +43,12 @@
       margin-bottom: 0.75rem;
     }
     h1 { font-size: 2rem; line-height: 1.2; margin-bottom: 0.6rem; }
-    .lead { color: var(--muted); max-width: 760px; font-size: 1.05rem; }
-    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+    .lead { color: var(--muted); max-width: 780px; font-size: 1.03rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 1.25rem; }
     .btn {
       display: inline-block;
-      padding: 0.55rem 1rem;
-      font-size: 0.9rem;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
       border-radius: 6px;
       text-decoration: none;
@@ -59,7 +59,7 @@
     .btn-primary { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
       gap: 1rem;
       margin: 1.75rem 0;
     }
@@ -67,22 +67,24 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 8px;
-      padding: 1.25rem;
+      padding: 1.2rem;
     }
-    .card h2 { font-size: 1.08rem; margin-bottom: 0.45rem; color: var(--ink); }
-    .card p { font-size: 0.92rem; color: var(--muted); }
+    .card h2 { font-size: 1.06rem; margin-bottom: 0.45rem; color: var(--ink); }
+    .card p { font-size: 0.9rem; color: var(--muted); }
     .metric {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--accent);
       margin-top: 0.65rem;
       font-weight: 600;
     }
+    .card-links { margin-top: 0.75rem; font-size: 0.85rem; }
+    .card-links a { color: var(--accent); font-weight: 600; text-decoration: none; margin-right: 0.75rem; }
     section { margin-top: 2.25rem; }
     section h2 { font-size: 1.25rem; margin-bottom: 0.8rem; }
     pre, code {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
+      font-size: 0.83rem;
     }
     pre {
       background: #F3F4F6;
@@ -93,49 +95,68 @@
       color: var(--ink);
     }
     table { width: 100%; border-collapse: collapse; margin-top: 0.75rem; background: var(--surface); }
-    th, td { border: 1px solid var(--border); padding: 0.65rem 0.85rem; text-align: left; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 0.6rem 0.8rem; text-align: left; font-size: 0.88rem; vertical-align: top; }
     th { background: #F9FAFB; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
     .calc { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
     .calc-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end; margin-bottom: 1rem; }
     label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 0.3rem; }
-    input, select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 5px; font-size: 0.92rem; }
-    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.85rem; color: var(--muted); }
+    input, select { padding: 0.45rem 0.6rem; border: 1px solid var(--border); border-radius: 5px; font-size: 0.9rem; }
+    a { color: var(--accent); }
+    footer { margin-top: 3rem; border-top: 1px solid var(--border); padding-top: 1.25rem; font-size: 0.84rem; color: var(--muted); }
   </style>
 </head>
 <body>
   <main>
     <header>
-      <div class="tag">Distill-AnyProtocol x Orchestrate-AnyHuman</div>
+      <div class="tag">Distill-AnyProtocol x Orchestrate-AnyHuman &middot; v1.1.0</div>
       <h1>IronHand Apex</h1>
-      <p class="lead">Active Mealy L* clean-room SaaS replication, symbolic Z3 predator margin allocation, and cryptographically verified Proof-of-Physical-Execution (PoPE) human actuator DAGs.</p>
+      <p class="lead">Active Mealy L* clean-room SaaS drop-in takeover kits (Datadog, Sentry, Clay), multi-source USASpending/SEC EDGAR/HN symbolic Z3 contingency dossiers, and cryptographically verified Proof-of-Physical-Execution (PoPE) human actuator DAGs.</p>
       <div class="actions">
         <a class="btn btn-primary" href="https://ironhand-apex.onrender.com/mcp">Streamable HTTP /mcp</a>
-        <a class="btn" href="https://ironhand-apex.onrender.com/health">Live Health Probe</a>
+        <a class="btn" href="https://ironhand-apex.onrender.com/unpluggers">Unpluggers Portal (25%)</a>
+        <a class="btn" href="https://ironhand-apex.onrender.com/pope">PoPE Portal</a>
+        <a class="btn" href="https://ironhand-apex.onrender.com/arb">Live Arb Board (&gt;=70%)</a>
+        <a class="btn" href="cases/index.html">Sealed Case Dossiers</a>
+        <a class="btn" href="https://glama.ai/mcp/servers/pjrpjr/ironhand-apex">Glama MCP Listing</a>
         <a class="btn" href="https://github.com/pjrpjr/ironhand-apex">MIT Source Repo</a>
-        <a class="btn" href="https://ironhand-apex.onrender.com/llms.txt">llms.txt</a>
       </div>
     </header>
 
     <div class="grid">
       <div class="card">
-        <h2>1. Whale Unplugger &amp; L* Parasite</h2>
-        <p>Learns black-box stateful REST/OpenAPI protocols using Rivest-Schapire Active L* and Chow W-Method equivalence verification, emitting clean-room replacement runtimes with 2,500-bps perpetual recurring human unplugger contracts.</p>
-        <div class="metric">Payout Split: 25% Unplugger / Exact Fraction</div>
+        <h2>1. Whale Unplugger &amp; Cleanroom Drop-Ins</h2>
+        <p>Learns black-box stateful REST/OpenAPI protocols via Rivest-Schapire Active L* + Chow W-Method and compiles runnable wire-compatible drop-in servers (Datadog 10/10, Sentry 5/5, Clay 4/4 parity) with 2,500-bps perpetual recurring human unplugger contracts.</p>
+        <div class="metric">Datadog $27k/yr -> 99.73% TCO Collapse | DigiCert TSA</div>
+        <div class="card-links">
+          <a href="https://ironhand-apex.onrender.com/unpluggers">Open Bounty Board</a>
+          <a href="https://www.creem.io/product/prod_7jHAySXEgNBWD3foRpStVt">Takeover Checkout ($1,495)</a>
+        </div>
       </div>
       <div class="card">
-        <h2>2. Z3 Contingency Allocator</h2>
-        <p>Queries live federal award and enterprise outage signals and runs linear Z3 Optimize across Individual Rationality, Incentive Compatibility, and RFC-3161 TSA sealed contingency dossiers (25%-40% success fee, $0 upfront).</p>
-        <div class="metric">Solver: Z3 QF_LRA + FreeTSA / DigiCert DER</div>
+        <h2>2. Multi-Source Z3 Contingency Striker</h2>
+        <p>Fuses live USASpending federal awards, SEC EDGAR XBRL CompanyFacts purchase obligations, Hacker News bill-shock threads, and Section 232 tariff oracles through Z3 Optimize IC/IR contracts sealed with RFC-3161 DER timestamps ($0 upfront, 25%-40% success fee).</p>
+        <div class="metric">7 DigiCert-Sealed Dossiers | 5/5 PD-005 x402 Invoices</div>
+        <div class="card-links">
+          <a href="cases/index.html">Browse 7 Dossiers</a>
+          <a href="https://gist.github.com/pjrpjr/23cd35d2f4bebde8dc997b8b47719cf9">Public Benchmark Gist</a>
+          <a href="https://www.creem.io/product/prod_6OwHaVaCYIbs7CRuIWO0d9">Audit Deposit ($495)</a>
+        </div>
       </div>
       <div class="card">
-        <h2>3. PoPE + Arbitrage Split DAG</h2>
-        <p>Compiles blind-custody partitioned physical-gate arbitrage DAGs reserving >=70% net spread for AI, backed by JCS nonces, WGS84 anti-teleportation checks, GS1 check digits, Decimal receipt triangulation, and WAL escrow.</p>
-        <div class="metric">Settlement: 3-Link SHA-256 WAL Fail-Closed</div>
+        <h2>3. PoPE + Multi-Venue Arbitrage DAG</h2>
+        <p>Scans live GPU/cloud spot-vs-enterprise spreads across Bazaar oracles, Azure Retail, and Vast.ai into disjoint blind-custody physical-gate DAGs reserving &gt;=70% AI net spread, backed by Reverse-VCG SQLite WAL bidding and PoPE kinematics/GS1/Decimal receipt checks.</p>
+        <div class="metric">12 Live DAGs at 76.0% AI Spread | Reverse-VCG WAL</div>
+        <div class="card-links">
+          <a href="https://ironhand-apex.onrender.com/arb">Live Arb Board</a>
+          <a href="https://ironhand-apex.onrender.com/pope">Submit PoPE</a>
+          <a href="https://www.creem.io/product/prod_15ChBPh0DMgf7109CnOC9r">Enterprise PoPE ($1,995)</a>
+        </div>
       </div>
     </div>
 
     <section>
-      <h2>Connect via Streamable HTTP MCP</h2>
+      <h2>Connect via Streamable HTTP MCP (7 Tools + 3 Paid x402 Organs)</h2>
       <pre>{
   "mcpServers": {
     "ironhand-apex": {
@@ -144,6 +165,16 @@
     }
   }
 }</pre>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Causal Bazaar x402 Organ</th><th>Price (Base USDC)</th><th>Remote Streamable HTTP MCP</th></tr></thead>
+          <tbody>
+            <tr><td><code>ironhand_protocol_parasite_distiller_v1</code></td><td>$0.25 / call</td><td><code>https://bazaar.fastmesh.dev/x402/cards/ironhand_protocol_parasite_distiller_v1/mcp</code></td></tr>
+            <tr><td><code>orchestrate_anyhuman_pope_compiler_v1</code></td><td>$0.20 / call</td><td><code>https://bazaar.fastmesh.dev/x402/cards/orchestrate_anyhuman_pope_compiler_v1/mcp</code></td></tr>
+            <tr><td><code>ironhand_contingency_z3_auditor_v1</code></td><td>$0.30 / call</td><td><code>https://bazaar.fastmesh.dev/x402/cards/ironhand_contingency_z3_auditor_v1/mcp</code></td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <section>
@@ -154,37 +185,44 @@
             <select id="mode">
               <option value="whale">Whale Unplugger (20% savings fee, 25% of fee to human)</option>
               <option value="contingency">Pure Contingency (30% recovery fee, 50% of fee to closer)</option>
-              <option value="arbitrage">Physical-Gate Arbitrage (78% AI net spread)</option>
+              <option value="arbitrage">Physical-Gate Arbitrage (76% AI net spread)</option>
             </select>
           </label>
           <label>Annual Gross / Recoverable USD
             <input id="gross" type="number" min="1000" step="500" value="120000">
           </label>
         </div>
-        <table>
-          <thead>
-            <tr><th>Participant</th><th>Allocation Basis</th><th>Computed USD</th></tr>
-          </thead>
-          <tbody id="rows"></tbody>
-        </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Participant</th><th>Allocation Basis</th><th>Computed USD</th></tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
     <section>
-      <h2>Exposed Endpoints</h2>
-      <table>
-        <thead><tr><th>Route</th><th>Method</th><th>Function</th></tr></thead>
-        <tbody>
-          <tr><td><code>/mcp</code></td><td>POST</td><td>JSON-RPC 2.0 Streamable HTTP MCP Server</td></tr>
-          <tr><td><code>/pre</code>, <code>/post</code>, <code>/access</code></td><td>POST</td><td>Drop-in Arcade hook / policy enforcement gateway</td></tr>
-          <tr><td><code>/submit</code>, <code>/approve</code></td><td>POST</td><td>A2H challenge issuance and PoPE cryptographic proof submission</td></tr>
-          <tr><td><code>/health</code>, <code>/llms.txt</code></td><td>GET</td><td>Live Z3 &amp; ledger status + machine discovery</td></tr>
-        </tbody>
-      </table>
+      <h2>Exposed v1.1.0 Endpoints</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Route</th><th>Method</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td><code>/mcp</code></td><td>POST</td><td>JSON-RPC 2.0 Streamable HTTP MCP Server (7 tools)</td></tr>
+            <tr><td><code>/unpluggers</code>, <code>/pope</code>, <code>/arb</code></td><td>GET</td><td>Interactive TG-008 Unplugger Bounty, PoPE Verification &amp; Live Arb Portals</td></tr>
+            <tr><td><code>/v1/takeover/kit</code>, <code>/v1/distill</code></td><td>POST</td><td>Compile runnable Datadog/Sentry/Clay cleanroom takeover kits &amp; L* distillation</td></tr>
+            <tr><td><code>/v1/a2h/bids</code>, <code>/v1/arb/live</code></td><td>GET / POST</td><td>Reverse-VCG contractor bid book &amp; multi-venue live arbitrage DAG scanner</td></tr>
+            <tr><td><code>/pre</code>, <code>/post</code>, <code>/access</code></td><td>POST</td><td>Drop-in Arcade hook / PoPE policy enforcement gateway</td></tr>
+            <tr><td><code>/submit</code>, <code>/approve</code>, <code>/v1/a2h/tasks</code></td><td>GET / POST</td><td>A2H challenge issuance and PoPE cryptographic proof verification</td></tr>
+            <tr><td><code>/health</code>, <code>/llms.txt</code>, <code>/openapi.json</code></td><td>GET</td><td>Live health, version 1.1.0, and machine-readable discovery</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
 
     <footer>
-      IronHand Apex &middot; MIT License &middot; Deterministic Exact-Fraction Escrow &middot; <a href="https://github.com/pjrpjr/ironhand-apex">pjrpjr/ironhand-apex</a>
+      IronHand Apex v1.1.0 &middot; MIT License &middot; Official MCP Registry <code>io.github.pjrpjr/ironhand-apex</code> &middot; <a href="https://glama.ai/mcp/servers/pjrpjr/ironhand-apex">Glama</a> &middot; <a href="https://github.com/pjrpjr/ironhand-apex">pjrpjr/ironhand-apex</a>
     </footer>
   </main>
   <script>
@@ -218,11 +256,11 @@
             ["IronHand Protocol Net Split", "1,500 bps upon PoPE settlement", aiNet]
           ];
         } else {
-          var arbAi = gross * 0.78;
-          var arbHum = gross * 0.22;
+          var arbAi = gross * 0.76;
+          var arbHum = gross * 0.24;
           data = [
-            ["IronHand Arbitrage Treasury", "7,800 bps (>=70% structural floor)", arbAi],
-            ["Human Physical Gate Executor", "2,200 bps VCG capped PoPE escrow", arbHum]
+            ["IronHand Arbitrage Treasury", "7,600 bps (>=70% structural floor)", arbAi],
+            ["Human Physical Gate Executor", "2,400 bps VCG capped PoPE escrow", arbHum]
           ];
         }
         rowsEl.innerHTML = data.map(function (r) {

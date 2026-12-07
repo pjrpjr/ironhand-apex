@@ -2,13 +2,13 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.pjrpjr/ironhand-apex",
   "title": "IronHand Apex",
-  "description": "Active Mealy L* distiller, Z3 contingency/arbitrage allocator, and PoPE human actuator MCP.",
+  "description": "Active Mealy L* cleanroom SaaS distiller, Z3 contingency/arbitrage allocator, and PoPE human actuator MCP.",
   "websiteUrl": "https://pjrpjr.github.io/ironhand-apex/",
   "repository": {
     "url": "https://github.com/pjrpjr/ironhand-apex",
     "source": "github"
   },
-  "version": "1.0.0",
+  "version": "1.1.0",
   "remotes": [
     {
       "type": "streamable-http",
@@ -21,6 +21,10 @@
     {
       "type": "streamable-http",
       "url": "https://bazaar.fastmesh.dev/x402/cards/orchestrate_anyhuman_pope_compiler_v1/mcp"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://bazaar.fastmesh.dev/x402/cards/ironhand_contingency_z3_auditor_v1/mcp"
     }
   ]
 }
