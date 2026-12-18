@@ -1,5 +1,7 @@
 # IronHand Apex (`Distill-AnyProtocol x Orchestrate-AnyHuman`) v1.1.0
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-ironhand-apex-2f81ef90/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-ironhand-apex-2f81ef90)
+
 Clean-room SaaS protocol distillation & wire-compatible drop-in takeover bundles, multi-source symbolic Z3 contingency/arbitrage allocation, and cryptographic Proof-of-Physical-Execution (`PoPE`) human actuator orchestration.
 
 ## Glama MCP Server Listing
